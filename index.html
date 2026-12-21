@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Patience Project Management Research Student Classroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f7f6; --surface:#ffffff; --surface2:#eef5f3; --ink:#14201d; --muted:#5b6b66;
+  --line:#dce7e2; --teal:#0e6e63; --teal-dark:#0a4f47; --teal-soft:#dff0ec;
+  --amber:#e9a13b; --amber-soft:#fdf0dc; --navy:#173a4d; --rose:#c65d4e; --rose-soft:#fbe9e5;
+  --shadow:0 10px 30px rgba(16,55,48,.08); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1514;--surface:#17201e;--surface2:#1c2926;--ink:#edf4f1;--muted:#a7b8b2;--line:#2a3a36;
+  --teal:#3dbfa9;--teal-dark:#8fe0d1;--teal-soft:#173b35;--amber:#f0b45c;--amber-soft:#3a2d17;
+  --navy:#b9d9e8;--rose:#ef9a8c;--rose-soft:#3d241f;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+a{color:var(--teal-dark)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.18;margin:0}
+h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.01em}
+h2{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.5rem,4vw,2.1rem)}
+h3{font-size:1.05rem}
+p{margin:0}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:"Source Serif 4",serif;font-size:1.15rem;flex:none}
+@media (prefers-color-scheme:dark){.brand-mark{color:#0b2420}}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.topnav{margin-left:auto;display:none;gap:4px}
+.topnav button,.bottomnav button{border:0;background:transparent;color:var(--muted);font-weight:700;border-radius:999px;padding:10px 14px;min-height:44px}
+.topnav button.active{background:var(--teal-soft);color:var(--teal-dark)}
+.tg-mini{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;
+  padding:10px 15px;border-radius:999px;min-height:44px;font-size:.92rem;white-space:nowrap;flex:none}
+@media (prefers-color-scheme:dark){.tg-mini{color:#0b2420}}
+@media(min-width:820px){.topnav{display:flex}.tg-mini{margin-left:8px}}
+
+/* views */
+.view{display:none;padding:26px 0 10px}
+.view.active{display:block}
+.section{margin-top:34px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#eef6f4;border-radius:26px;padding:30px 24px;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.hero{background:#12303d;color:#eef6f4}}
+.hero p.lead{color:#c7ddd8;max-width:34rem;margin-top:10px;font-size:1.05rem}
+.hero-art{position:absolute;right:-30px;top:-30px;width:280px;opacity:.5;pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative}
+.chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;min-height:48px;
+  font-weight:800;text-decoration:none;font-size:.98rem}
+.btn-amber{background:var(--amber);color:#33230a}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-teal{background:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.btn-teal{color:#0b2420}}
+.btn-soft{background:var(--teal-soft);color:var(--teal-dark)}
+
+/* cards & grids */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+.continue-card{display:grid;gap:16px;border-top:6px solid var(--amber)}
+@media(min-width:720px){.continue-card{grid-template-columns:1fr auto;align-items:center}}
+.lesson-tag{display:inline-block;background:var(--amber-soft);color:#8a5a12;border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:800;margin-bottom:8px}
+@media (prefers-color-scheme:dark){.lesson-tag{color:var(--amber)}}
+.progress-track{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:14px;max-width:420px}
+.progress-fill{height:100%;width:12%;background:var(--teal);border-radius:999px}
+.progress-note{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* how it works */
+.flow{display:grid;gap:12px;counter-reset:step}
+@media(min-width:820px){.flow{grid-template-columns:repeat(4,1fr)}}
+.flow-step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
+.flow-step::before{counter-increment:step;content:counter(step);width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+@media (prefers-color-scheme:dark){.flow-step::before{color:#0b2420}}
+.flow-step p{color:var(--muted);font-size:.94rem;margin-top:4px}
+.flow-step .where{margin-top:10px;font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+
+/* telegram banner */
+.tg-banner{background:var(--teal-soft);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:14px}
+@media(min-width:720px){.tg-banner{grid-template-columns:1fr auto;align-items:center}}
+.tg-banner p{color:var(--muted);margin-top:5px;max-width:36rem}
+
+/* lesson */
+.lesson-hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.goal{background:var(--amber-soft);border-radius:14px;padding:14px 16px;margin-top:16px}
+.goal strong{color:#8a5a12} @media (prefers-color-scheme:dark){.goal strong{color:var(--amber)}}
+.lesson-block{margin-top:26px}
+.lesson-block>h3{font-size:1.2rem;margin-bottom:8px}
+.lesson-block p{margin-bottom:10px;max-width:46rem}
+ul.clean{margin:8px 0;padding-left:20px} ul.clean li{margin:6px 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.95rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2)} tr:last-child td{border-bottom:0}
+.vs{display:grid;gap:12px} @media(min-width:720px){.vs{grid-template-columns:1fr 1fr}}
+.vs .weak{background:var(--rose-soft);border-radius:14px;padding:16px}
+.vs .better{background:var(--teal-soft);border-radius:14px;padding:16px}
+.vs h4{margin:0 0 6px;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.steps{list-style:none;margin:10px 0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps b.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;display:flex;align-items:center}
+details .inside{padding:0 0 14px;color:var(--muted)}
+.practice-q{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:14px;padding:16px 18px;margin-top:12px}
+.practice-q details{border:0;padding:0;margin-top:6px;background:transparent}
+.practice-q summary{color:var(--teal-dark);padding:8px 0}
+.sources{font-size:.92rem;color:var(--muted)} .sources li{margin:5px 0}
+
+/* path */
+.module{display:grid;gap:6px}
+.module-top{display:flex;align-items:center;gap:12px}
+.module-num{flex:none;width:42px;height:42px;border-radius:13px;background:var(--surface2);color:var(--teal-dark);display:grid;place-items:center;font-weight:800}
+.module.current{border-color:var(--amber);border-width:2px}
+.module.current .module-num{background:var(--amber);color:#33230a}
+.status{margin-left:auto;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.status.now{color:#8a5a12} @media (prefers-color-scheme:dark){.status.now{color:var(--amber)}}
+.module p{color:var(--muted);font-size:.94rem}
+.module .topics{font-size:.88rem;color:var(--muted)}
+.module .topics span{display:inline-block;background:var(--surface2);border-radius:999px;padding:3px 10px;margin:3px 3px 0 0}
+
+/* library */
+.book{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start}
+.spine{width:64px;height:92px;border-radius:8px 12px 12px 8px;display:flex;flex-direction:column;justify-content:space-between;padding:9px;color:#fff;font-weight:800}
+.spine .init{font-family:"Source Serif 4",serif;font-size:1.3rem;line-height:1}
+.spine .stage{font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;opacity:.9}
+.book h3{font-size:1rem}
+.book .author{color:var(--teal-dark);font-weight:700;font-size:.9rem}
+.book p{color:var(--muted);font-size:.93rem;margin-top:5px}
+.book .focus{margin-top:8px;font-size:.88rem;background:var(--surface2);border-radius:10px;padding:8px 11px}
+
+/* data lab */
+.pipeline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.pipeline span{background:var(--teal);color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;font-size:.9rem}
+@media (prefers-color-scheme:dark){.pipeline span{color:#0b2420}}
+.pipeline i{color:var(--muted);font-style:normal;font-weight:800}
+.tut .q{color:var(--teal-dark);font-weight:700;font-size:.92rem;margin-top:4px}
+.tut p{color:var(--muted);font-size:.94rem;margin-top:5px}
+.tut .meta{margin-top:10px;font-size:.85rem;display:flex;gap:6px;flex-wrap:wrap}
+.tut .meta span{background:var(--surface2);border-radius:999px;padding:3px 10px;font-weight:600}
+.chart-card svg{width:100%;height:auto;display:block}
+.caption{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+/* routine */
+.routine-row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.routine-row:last-child{border-bottom:0}
+.time{flex:none;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;border-radius:999px;padding:5px 12px;font-size:.85rem;min-width:86px;text-align:center}
+.routine-row p{color:var(--muted);font-size:.94rem}
+.rules li{margin:9px 0}
+.rules b{color:var(--teal-dark)}
+
+/* bottom nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottomnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px;font-size:.72rem;border-radius:0;min-height:56px}
+.bottomnav button svg{width:22px;height:22px}
+.bottomnav button.active{color:var(--teal-dark)}
+@media(min-width:820px){.bottomnav{display:none}body{padding-bottom:40px}}
+footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="brand-mark">P</span><span>Research Classroom<small>Project Management · Patience</small></span></div>
+    <nav class="topnav" aria-label="Classroom sections">
+      <button data-view="home" class="active">Home</button>
+      <button data-view="learn">Lesson 1</button>
+      <button data-view="path">Path</button>
+      <button data-view="library">Books</button>
+      <button data-view="data">Data Lab</button>
+      <button data-view="routine">Routine</button>
+    </nav>
+    <a class="tg-mini" href="https://t.me/Obssession_bot" target="_blank" rel="noopener">Telegram ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <svg class="hero-art" viewBox="0 0 300 300" aria-hidden="true"><circle cx="230" cy="70" r="120" fill="none" stroke="#e9a13b" stroke-width="2"/><circle cx="230" cy="70" r="84" fill="none" stroke="#7fc9bb" stroke-width="2"/><circle cx="230" cy="70" r="48" fill="none" stroke="#ffffff" stroke-width="2"/><circle cx="230" cy="70" r="10" fill="#e9a13b"/></svg>
+    <p class="eyebrow" style="color:var(--amber)">Welcome, Patience</p>
+    <h1>Learn research,<br>one clear step at a time.</h1>
+    <p class="lead">A friendly classroom for your master’s in project management. Short lessons, real project examples, and practice you type yourself.</p>
+    <div class="chips"><span class="chip">Beginner friendly</span><span class="chip">Simple English</span><span class="chip">Project examples</span><span class="chip">Data analysis included</span></div>
+    <div class="hero-actions">
+      <button class="btn btn-amber" data-goto="learn">Continue Lesson 1 →</button>
+      <a class="btn btn-ghost" href="https://t.me/Obssession_bot" target="_blank" rel="noopener">Open Telegram classroom</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card continue-card">
+      <div>
+        <span class="lesson-tag">You are here · Module 1</span>
+        <h2>Lesson 1: What is research?</h2>
+        <p class="muted" style="margin-top:6px">Research means finding answers with evidence, not opinion. Learn how a project problem becomes a good research question.</p>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+        <p class="progress-note">Starting point — every expert began with Lesson 1.</p>
+      </div>
+      <button class="btn btn-teal" data-goto="learn">Read the lesson</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><div><p class="eyebrow">Simple and clear</p><h2>How this classroom works</h2></div></div>
+    <div class="flow">
+      <div class="flow-step"><h3>Read here</h3><p>Open your lesson on this page. Read slowly, in small parts.</p><p class="where">This page</p></div>
+      <div class="flow-step"><h3>Type your answers</h3><p>Send your practice answers on Telegram, in your own words.</p><p class="where">Telegram</p></div>
+      <div class="flow-step"><h3>Get feedback</h3><p>Your teacher replies on Telegram with guidance and the next step.</p><p class="where">Telegram</p></div>
+      <div class="flow-step"><h3>Progress is recorded</h3><p>Your teacher keeps your progress record, so you only focus on learning.</p><p class="where">Teacher</p></div>
+    </div>
+  </div>
+
+  <div class="section tg-banner">
+    <div>
+      <h2>Your answers go on Telegram</h2>
+      <p>This page is for reading. Telegram is for writing: send practice answers, ask questions, and receive feedback there.</p>
+    </div>
+    <a class="btn btn-teal" href="https://t.me/Obssession_bot" target="_blank" rel="noopener">Go to Telegram ↗</a>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><div><p class="eyebrow">Explore</p><h2>Your classroom</h2></div></div>
+    <div class="grid grid-3">
+      <div class="card"><h3>Learning path</h3><p class="muted small" style="margin:6px 0 12px">Ten modules, from first question to finished dissertation.</p><button class="btn btn-soft" data-goto="path">See the path</button></div>
+      <div class="card"><h3>Book library</h3><p class="muted small" style="margin:6px 0 12px">Trusted academic books, in the right reading order.</p><button class="btn btn-soft" data-goto="library">Browse books</button></div>
+      <div class="card"><h3>Data Lab</h3><p class="muted small" style="margin:6px 0 12px">Friendly tutorials for statistics, tests, and figures.</p><button class="btn btn-soft" data-goto="data">Open Data Lab</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSON 1 ============ -->
+<section class="view" id="view-learn">
+  <div class="lesson-hero">
+    <span class="lesson-tag">Module 1 · Research foundations</span>
+    <h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Lesson 1: What is research?</h1>
+    <p class="muted" style="margin-top:8px;max-width:42rem">Take your time. Read each part, think of one project you know, then do the practice at the end.</p>
+    <div class="goal"><strong>Your goal today:</strong> explain research in your own words, and turn a project problem into a clear research question.</div>
+  </div>
+
+  <div class="lesson-block">
+    <h3>1 · The meaning, in simple words</h3>
+    <p>Research is a careful way of finding answers. Instead of guessing or only giving an opinion, you collect <b>evidence</b> — facts from people, documents, or numbers — and you use that evidence to answer a question.</p>
+    <p>Think of a project manager whose road project finished three months late. Guessing says: “The workers were lazy.” Research asks: “What really caused the delay?” Then it checks records, talks to the team, and studies the timeline. The answer comes from evidence, so it can be trusted.</p>
+  </div>
+
+  <div class="lesson-block">
+    <h3>2 · Research is not opinion</h3>
+    <table>
+      <tr><th style="width:50%">Opinion</th><th>Research</th></tr>
+      <tr><td>“Good leadership makes projects succeed.”</td><td>“How does leadership style affect project completion time?”</td></tr>
+      <tr><td>Based on feeling or experience alone</td><td>Based on evidence you collect and check</td></tr>
+      <tr><td>Cannot be tested</td><td>Can be tested with data</td></tr>
+      <tr><td>One person’s view</td><td>A method other people can follow and repeat</td></tr>
+    </table>
+    <p style="margin-top:10px" class="muted">Your experience is valuable — it gives you ideas. Research is how you test those ideas fairly.</p>
+  </div>
+
+  <div class="lesson-block">
+    <h3>3 · Why it matters for project management</h3>
+    <ul class="clean">
+      <li><b>Better decisions:</b> evidence shows which problems are biggest, so money and time go to the right place.</li>
+      <li><b>Fewer surprises:</b> studying past projects reveals risks before they repeat.</li>
+      <li><b>Stronger reports:</b> managers and donors trust findings that come from data.</li>
+      <li><b>Your dissertation:</b> your master’s research must follow these same steps, from question to conclusion.</li>
+    </ul>
+  </div>
+
+  <div class="lesson-block">
+    <h3>4 · The research journey, step by step</h3>
+    <ol class="steps">
+      <li><b class="num">1</b><div><b>Notice a problem.</b> Something in a project is not working well.</div></li>
+      <li><b class="num">2</b><div><b>Ask a clear question.</b> One question, focused, that data can answer.</div></li>
+      <li><b class="num">3</b><div><b>Read what others found.</b> Books and studies show what is already known.</div></li>
+      <li><b class="num">4</b><div><b>Collect evidence.</b> Questionnaires, interviews, documents, or numbers.</div></li>
+      <li><b class="num">5</b><div><b>Analyse.</b> Look for patterns: what is common, what is different, what is connected?</div></li>
+      <li><b class="num">6</b><div><b>Answer and recommend.</b> Say what you found, and what should change.</div></li>
+    </ol>
+    <p class="muted">You are at steps 1 and 2 now. Later modules teach each step slowly.</p>
+  </div>
+
+  <div class="lesson-block">
+    <h3>5 · Weak question, better question</h3>
+    <div class="vs">
+      <div class="weak"><h4>Weak</h4><p>“Why are projects bad?”</p><p class="small muted" style="margin-top:6px">Too wide. “Bad” is not measurable. Which projects? Where?</p></div>
+      <div class="better"><h4>Better</h4><p>“What factors cause delays in community water projects in Rwanda?”</p><p class="small muted" style="margin-top:6px">Clear topic, clear place, and data can answer it.</p></div>
+    </div>
+    <p style="margin-top:12px">A good question names <b>what</b> you study, <b>who or where</b> you study, and can be answered with <b>evidence</b>.</p>
+  </div>
+
+  <div class="lesson-block">
+    <h3>6 · Common mistakes — avoid these</h3>
+    <ul class="clean">
+      <li>Choosing a topic that is too big, like “project management in Africa.”</li>
+      <li>Writing a statement instead of a question.</li>
+      <li>Deciding the answer before collecting evidence.</li>
+      <li>Copying words from a book instead of writing your own understanding.</li>
+    </ul>
+  </div>
+
+  <div class="lesson-block">
+    <h3>7 · Remember this</h3>
+    <div class="card" style="background:var(--surface2);box-shadow:none">
+      <p><b>Research = a clear question + honest evidence + a careful answer.</b></p>
+      <p class="muted" style="margin-top:6px">Opinion starts the idea. Evidence proves it.</p>
+    </div>
+  </div>
+
+  <div class="lesson-block">
+    <h3>8 · Practice — type your answers on Telegram</h3>
+    <p class="muted">Think first, then write in your own words. Open the guidance only after you try.</p>
+
+    <div class="practice-q">
+      <p><b>Q1.</b> In your own words, what is research? Write 2–3 sentences.</p>
+      <details><summary>Check guidance</summary><div class="inside">A strong answer mentions: finding answers, using evidence (not only opinion), and following careful steps. Example idea: “Research is a careful way of answering a question using evidence from people or data.” Now write yours differently.</div></details>
+    </div>
+    <div class="practice-q">
+      <p><b>Q2.</b> Turn this statement into a research question: “Poor communication causes project delays.”</p>
+      <details><summary>Check guidance</summary><div class="inside">Start with “How…”, “What…” or “To what extent…”. Name the projects or people. Example idea: “How does team communication affect delays in construction projects?” Yours can be different — that is good.</div></details>
+    </div>
+    <div class="practice-q">
+      <p><b>Q3.</b> Name one project management problem you have seen or heard about. Who does it affect, and how?</p>
+      <details><summary>Check guidance</summary><div class="inside">Be specific: the problem, the people affected (team, community, client), and the effect (late finish, higher cost, poor quality). One real example is enough.</div></details>
+    </div>
+    <div class="practice-q">
+      <p><b>Q4.</b> Explain: why can a timeline that is too short cause problems in a project?</p>
+      <details><summary>Check guidance</summary><div class="inside">Think about rushed work, mistakes, tired teams, skipped quality checks, and late materials. Connect the short timeline to at least two effects.</div></details>
+    </div>
+
+    <div class="tg-banner" style="margin-top:20px">
+      <div><h3 style="font-size:1.15rem">Ready? Send Q1–Q4 on Telegram</h3>
+      <p>Type them yourself, one message or four — both are fine. Feedback will come back to you on Telegram.</p></div>
+      <a class="btn btn-teal" href="https://t.me/Obssession_bot" target="_blank" rel="noopener">Send answers ↗</a>
+    </div>
+  </div>
+
+  <div class="lesson-block">
+    <h3>Sources for this lesson</h3>
+    <ul class="clean sources">
+      <li>Creswell, J. W. &amp; Creswell, J. D. — <i>Research Design: Qualitative, Quantitative, and Mixed Methods Approaches</i>.</li>
+      <li>Saunders, M., Lewis, P. &amp; Thornhill, A. — <i>Research Methods for Business Students</i>.</li>
+      <li>Project Management Institute — <i>A Guide to the Project Management Body of Knowledge (PMBOK® Guide)</i>.</li>
+    </ul>
+    <p class="small muted">Lesson notes are original summaries written for you. Always read and cite the original books in your own academic work.</p>
+  </div>
+</section>
+
+<!-- ============ PATH ============ -->
+<section class="view" id="view-path">
+  <p class="eyebrow">Learning path</p>
+  <h2>From first question to dissertation</h2>
+  <p class="muted" style="margin:8px 0 20px;max-width:40rem">Ten modules, in order. Finish one, then move to the next. Your teacher guides the pace on Telegram.</p>
+  <div class="grid grid-2" id="modules"></div>
+</section>
+
+<!-- ============ LIBRARY ============ -->
+<section class="view" id="view-library">
+  <p class="eyebrow">Book library</p>
+  <h2>Read the right book at the right time</h2>
+  <p class="muted" style="margin:8px 0 6px;max-width:42rem">Follow the numbers. Start with friendly guides, then go deeper. Summaries below are in our own words — use the original books for study and citation.</p>
+  <div class="grid grid-2" id="books" style="margin-top:18px"></div>
+</section>
+
+<!-- ============ DATA LAB ============ -->
+<section class="view" id="view-data">
+  <p class="eyebrow">Data Lab</p>
+  <h2>Data analysis, without fear</h2>
+  <p class="muted" style="margin:8px 0 4px;max-width:42rem">Every tutorial follows the same friendly rhythm: one question, one method, one figure, one clear interpretation. You will practise in Excel first, then SPSS.</p>
+  <div class="pipeline"><span>1 Clean</span><i>→</i><span>2 Summarise</span><i>→</i><span>3 Visualise</span><i>→</i><span>4 Test</span><i>→</i><span>5 Interpret</span><i>→</i><span>6 Write</span></div>
+
+  <div class="grid grid-2">
+    <div class="card chart-card">
+      <h3>Example figure: delays by project type</h3>
+      <svg viewBox="0 0 460 260" role="img" aria-label="Example bar chart showing average delay in weeks for water, road, school and health projects">
+        <line x1="55" y1="215" x2="440" y2="215" stroke="var(--line)" stroke-width="2"/>
+        <line x1="55" y1="25" x2="55" y2="215" stroke="var(--line)" stroke-width="2"/>
+        <g font-family="Libre Franklin,sans-serif" font-size="13" fill="var(--muted)">
+          <text x="30" y="220">0</text><text x="24" y="160">4</text><text x="24" y="105">8</text><text x="18" y="50">12</text>
+          <text x="82" y="238">Water</text><text x="178" y="238">Road</text><text x="268" y="238">School</text><text x="362" y="238">Health</text>
+          <text x="8" y="20">Weeks late (average)</text>
+        </g>
+        <rect x="78" y="88" width="52" height="127" rx="6" fill="#0e6e63"/>
+        <rect x="174" y="60" width="52" height="155" rx="6" fill="#e9a13b"/>
+        <rect x="270" y="130" width="52" height="85" rx="6" fill="#173a4d"/>
+        <rect x="366" y="104" width="52" height="111" rx="6" fill="#7fb3a8"/>
+        <g font-family="Libre Franklin,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">
+          <text x="94" y="78">9</text><text x="188" y="50">11</text><text x="286" y="120">6</text><text x="382" y="94">8</text>
+        </g>
+      </svg>
+      <p class="caption">Practice example only — not real data. In the tutorials you will build figures like this from your own numbers, with a title, labels, and one sentence explaining what it shows.</p>
+    </div>
+    <div class="card">
+      <h3>Three words you will use often</h3>
+      <ul class="clean">
+        <li><b>Mean (average):</b> add all values, divide by how many there are. “Projects were late by 8.5 weeks on average.”</li>
+        <li><b>Standard deviation:</b> how spread out the values are. Small = similar projects. Large = very different projects.</li>
+        <li><b>p-value:</b> helps you judge if a difference is likely real or just chance. Below 0.05 is usually treated as meaningful — you will learn why, slowly.</li>
+      </ul>
+      <p class="muted small">No need to memorise now. Each tutorial explains one idea with a project example.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><div><p class="eyebrow">Tutorials overview</p><h2>What you will learn to do</h2></div></div>
+    <div class="grid grid-3" id="tutorials"></div>
+  </div>
+</section>
+
+<!-- ============ ROUTINE ============ -->
+<section class="view" id="view-routine">
+  <p class="eyebrow">Daily routine &amp; rules</p>
+  <h2>Small steps, every day</h2>
+  <p class="muted" style="margin:8px 0 20px;max-width:40rem">Thirty to forty-five minutes is enough. Consistency beats long, rare study sessions.</p>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:6px">A simple study session</h3>
+      <div class="routine-row"><span class="time">5 min</span><div><b>Remember</b><p>Re-read yesterday’s summary. Say the main idea out loud.</p></div></div>
+      <div class="routine-row"><span class="time">15 min</span><div><b>Read</b><p>Read today’s lesson part here, slowly. Note new words.</p></div></div>
+      <div class="routine-row"><span class="time">15 min</span><div><b>Practise</b><p>Type your practice answers on Telegram, in your own words.</p></div></div>
+      <div class="routine-row"><span class="time">5 min</span><div><b>Reflect</b><p>Write one sentence: “Today I learned…” Send it too, if you like.</p></div></div>
+      <p class="muted small" style="margin-top:12px">Busy day? Do only the 15-minute practice. Keeping the habit matters most.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:6px">Classroom rules — they protect your learning</h3>
+      <ul class="clean rules">
+        <li><b>Type it yourself.</b> Your fingers, your words. That is how learning sticks.</li>
+        <li><b>No pasting.</b> Do not copy text from books, websites, or other people.</li>
+        <li><b>No AI answers.</b> Tools may not write your practice. Your thinking is the lesson.</li>
+        <li><b>Mistakes are welcome.</b> A wrong try with effort teaches more than a perfect copy.</li>
+        <li><b>Ask when stuck.</b> Send “I am stuck on…” on Telegram. Asking is part of research.</li>
+        <li><b>Cite your sources.</b> When a book helps you, name it. Honest work builds trust.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section tg-banner">
+    <div><h2>Questions? Feedback? Telegram.</h2>
+    <p>Reading happens here. Writing, questions, and teacher feedback happen on Telegram. Your progress record is kept safely by your teacher.</p></div>
+    <a class="btn btn-teal" href="https://t.me/Obssession_bot" target="_blank" rel="noopener">Open Telegram ↗</a>
+  </div>
+</section>
+
+<footer>
+  <p><b>How the two parts work together:</b> this page holds your lessons and books · Telegram holds your answers, questions, and feedback · your teacher records your progress.</p>
+  <p style="margin-top:6px">Notes are original summaries based on established academic sources (Creswell; Saunders et al.; Bryman; Kumar; Field; Pallant; PMI; Kerzner; Gray &amp; Larson; Meredith et al.). Read and cite the originals in your academic work.</p>
+</footer>
+</main>
+
+<nav class="bottomnav" aria-label="Classroom sections">
+  <div class="bottomnav-in">
+    <button data-view="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button data-view="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/></svg>Lesson</button>
+    <button data-view="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8"/></svg>Path</button>
+    <button data-view="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4v18H5zM11 3h4v18h-4zM17.5 4l3.5 1-4.5 17-3.5-1z"/></svg>Books</button>
+    <button data-view="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Data</button>
+    <button data-view="routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Routine</button>
+  </div>
+</nav>
+
+<script>
+var modules=[
+ ["Research foundations","What research is, key words, and how a problem becomes a question.",["What is research?","Research questions","Objectives","Key terms"],"now"],
+ ["Choosing your topic","Pick a focused, doable project management topic you care about.",["Topic ideas","Narrowing down","Problem statement"],""],
+ ["Reading literature","Find, read, and summarise studies without copying.",["Searching","Note-taking","Citing","Literature review"],""],
+ ["Research design","Choose the right approach for your question.",["Qualitative","Quantitative","Mixed methods","Case study"],""],
+ ["Collecting data","Build good questionnaires and interview guides.",["Questionnaires","Interviews","Observation","Documents"],""],
+ ["Sampling & ethics","Choose participants fairly and protect them.",["Population","Sample size","Consent","Confidentiality"],""],
+ ["Data analysis basics","Clean data and summarise it with confidence.",["Excel basics","Cleaning","Mean & spread","Tables"],""],
+ ["Statistics & figures","Tests, charts, and honest interpretation.",["Bar charts","Correlation","t-test","Chi-square","Regression intro"],""],
+ ["Writing up","Turn findings into clear academic chapters.",["Proposal","Findings","Discussion","Recommendations"],""],
+ ["Project research in practice","Apply it all to real projects: time, cost, quality, risk, people.",["Delays","Stakeholders","Risk","Project success"],""]];
+document.getElementById('modules').innerHTML=modules.map(function(m,i){
+ return '<div class="card module'+(m[3]==='now'?' current':'')+'"><div class="module-top"><span class="module-num">'+(i+1)+'</span><h3>'+m[0]+'</h3>'+
+ '<span class="status'+(m[3]==='now'?' now':'')+'">'+(m[3]==='now'?'● You are here':'Coming')+'</span></div><p>'+m[1]+'</p><div class="topics">'+
+ m[2].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>'}).join('');
+
+var books=[
+ ["K","Start here","Kumar, R.","Research Methodology: A Step-by-Step Guide for Beginners","The friendliest first book. Plain language, small steps, made for beginners.","Read first: planning a study, step by step.","#0e6e63"],
+ ["S","Start here","Saunders, Lewis & Thornhill","Research Methods for Business Students","The classic guide for business and management students, with clear diagrams.","Use for: choosing your approach and design.","#173a4d"],
+ ["C","Core","Creswell & Creswell","Research Design: Qualitative, Quantitative, and Mixed Methods Approaches","Shows how to match your question to the right design, with strong examples.","Use for: design choices and proposal structure.","#8a5a12"],
+ ["B","Core","Bryman","Social Research Methods","Deep, trusted coverage of methods, ethics, and analysing qualitative data.","Use for: interviews, ethics, and deeper reading.","#5b4a8a"],
+ ["P","Projects","Project Management Institute (PMI)","A Guide to the Project Management Body of Knowledge (PMBOK® Guide)","The standard reference for project language: scope, time, cost, risk, stakeholders.","Use for: correct project terms in your writing.","#0a4f47"],
+ ["G","Projects","Gray & Larson","Project Management: The Managerial Process","Practical and readable, with real project stories and planning tools.","Use for: planning, scheduling, and team topics.","#a34a2e"],
+ ["K","Projects","Kerzner, H.","Project Management: A Systems Approach to Planning, Scheduling, and Controlling","A detailed classic on how organisations plan and control projects.","Use for: control, monitoring, and maturity topics.","#2e5a7b"],
+ ["M","Projects","Meredith, Shafer & Mantel","Project Management: A Managerial Approach","Connects project decisions to management thinking, with helpful cases.","Use for: leadership and decision topics.","#6b7b2e"],
+ ["P","Data","Pallant, J.","SPSS Survival Manual","Step-by-step SPSS with screenshots: click, check, interpret. Very beginner friendly.","Use for: your first SPSS analyses.","#93335c"],
+ ["F","Data","Field, A.","Discovering Statistics Using IBM SPSS Statistics","Statistics explained with humour and clear examples, from basics to advanced.","Use for: understanding tests, not just clicking.","#3c3c8c"]];
+document.getElementById('books').innerHTML=books.map(function(b,i){
+ return '<div class="card book"><div class="spine" style="background:'+b[6]+'"><span class="init">'+b[0]+'</span><span class="stage">'+(i+1)+' · '+b[1]+'</span></div>'+
+ '<div><p class="author">'+b[2]+'</p><h3>'+b[3]+'</h3><p>'+b[4]+'</p><p class="focus">'+b[5]+'</p></div></div>'}).join('');
+
+var tuts=[
+ ["Clean your data","Is my data ready to analyse?","Find missing answers, fix typing errors, and code answers into numbers.","Excel / SPSS","Checklist figure"],
+ ["Describe with numbers","What does my data look like overall?","Mean, median, percentages, and standard deviation, explained with project examples.","Excel / SPSS","Summary table"],
+ ["Draw clear figures","How do I show results visually?","Bar charts, histograms, and pie charts with titles, labels, and honest scales.","Excel / SPSS","Bar chart"],
+ ["Compare two groups","Is one group really different from another?","The independent t-test: for example, delays in urban vs rural projects.","SPSS","Group bar chart"],
+ ["Test categories","Are two categories connected?","Chi-square test: for example, training (yes/no) vs project success (yes/no).","SPSS","Stacked bars"],
+ ["Relationships","Do two numbers move together?","Correlation and scatter plots: for example, budget size vs delay weeks.","SPSS","Scatter plot"],
+ ["Compare many groups","Which group differs, and by how much?","One-way ANOVA introduction, in plain language with a worked example.","SPSS","Means plot"],
+ ["Predict an outcome","What predicts project success?","Simple regression introduction: one predictor first, interpretation step by step.","SPSS","Fit line"],
+ ["Write your results","How do I report this in my dissertation?","Turn tables and tests into clear academic sentences, with correct reporting.","Word","Results paragraph"]];
+document.getElementById('tutorials').innerHTML=tuts.map(function(t,i){
+ return '<div class="card tut"><span class="lesson-tag">Tutorial '+(i+1)+'</span><h3>'+t[0]+'</h3><p class="q">“'+t[1]+'”</p><p>'+t[2]+'</p>'+
+ '<div class="meta"><span>'+t[3]+'</span><span>Figure: '+t[4]+'</span></div></div>'}).join('');
+
+function show(view){
+ document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+view)});
+ document.querySelectorAll('[data-view]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')===view)});
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-view'))})});
+document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-goto'))})});
+</script>
+</body>
+</html>
