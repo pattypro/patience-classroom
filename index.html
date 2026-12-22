@@ -8,30 +8,39 @@
 <title>Patience Project Management Research Student Classroom</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Serif+Display&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#f4f7f6; --surface:#ffffff; --surface2:#eef5f3; --ink:#14201d; --muted:#5b6b66;
-  --line:#dce7e2; --teal:#0e6e63; --teal-dark:#0a4f47; --teal-soft:#dff0ec;
-  --amber:#e9a13b; --amber-soft:#fdf0dc; --navy:#173a4d; --rose:#c65d4e; --rose-soft:#fbe9e5;
-  --shadow:0 10px 30px rgba(16,55,48,.08); --radius:18px;
+  --bg:#fff5f8; --surface:#fffdfd; --surface2:#ffe7ef; --ink:#4a2432; --muted:#85566a;
+  --line:#f2c9d7; --teal:#c2184f; --teal-dark:#9d1c4e; --teal-soft:#ffe0eb;
+  --amber:#f7a8b8; --amber-soft:#ffe9f0; --navy:#7a1f3d; --rose:#d94f7a; --rose-soft:#ffeef3;
+  --accent:#e75480; --on-primary:#ffffff; --dot:rgba(231,84,128,.16);
+  --hero-bg:linear-gradient(135deg,#ffe0ec 0%,#fff0f5 55%,#ffd3e4 100%);
+  --hero-ink:#571c33; --hero-muted:#7c4356; --hero-chip-bg:rgba(255,255,255,.65);
+  --hero-chip-line:#eda9c0; --hero-ghost-bg:rgba(255,255,255,.75); --hero-ghost-ink:#9d1c4e; --hero-ghost-line:#eda9c0;
+  --shadow:0 12px 30px rgba(190,24,93,.13); --radius:24px;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0e1514;--surface:#17201e;--surface2:#1c2926;--ink:#edf4f1;--muted:#a7b8b2;--line:#2a3a36;
-  --teal:#3dbfa9;--teal-dark:#8fe0d1;--teal-soft:#173b35;--amber:#f0b45c;--amber-soft:#3a2d17;
-  --navy:#b9d9e8;--rose:#ef9a8c;--rose-soft:#3d241f;--shadow:0 10px 30px rgba(0,0,0,.35)}
+  :root{--bg:#241118;--surface:#331a24;--surface2:#42222f;--ink:#ffeef4;--muted:#e0afc0;--line:#5c3142;
+  --teal:#ff8fab;--teal-dark:#ffb3c6;--teal-soft:#4a2436;--amber:#ffc2d1;--amber-soft:#46202f;
+  --navy:#ffb3c6;--rose:#ff9eb8;--rose-soft:#3d1c2a;--accent:#ff8fab;--on-primary:#3d0a1e;
+  --dot:rgba(255,143,171,.14);
+  --hero-bg:linear-gradient(135deg,#4a1f33 0%,#3a1828 55%,#2c1220 100%);
+  --hero-ink:#ffeef4;--hero-muted:#f3c6d4;--hero-chip-bg:rgba(255,255,255,.08);
+  --hero-chip-line:rgba(255,179,198,.45);--hero-ghost-bg:rgba(255,255,255,.1);--hero-ghost-ink:#ffeef4;--hero-ghost-line:rgba(255,179,198,.5);
+  --shadow:0 12px 30px rgba(0,0,0,.4)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.55;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.55;
   padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 a{color:var(--teal-dark)}
 button{font:inherit;cursor:pointer}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 h1,h2,h3{line-height:1.18;margin:0}
-h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.01em}
-h2{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.5rem,4vw,2.1rem)}
+h1{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.01em}
+h2{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(1.5rem,4vw,2.1rem)}
 h3{font-size:1.05rem}
 p{margin:0}
 .muted{color:var(--muted)} .small{font-size:.9rem}
@@ -40,15 +49,15 @@ p{margin:0}
 .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:14px;min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
-.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:"Source Serif 4",serif;font-size:1.15rem;flex:none}
-@media (prefers-color-scheme:dark){.brand-mark{color:#0b2420}}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:1.15rem;flex:none}
+@media (prefers-color-scheme:dark){.brand-mark{color:#3d0a1e}}
 .brand small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
 .topnav{margin-left:auto;display:none;gap:4px}
 .topnav button,.bottomnav button{border:0;background:transparent;color:var(--muted);font-weight:700;border-radius:999px;padding:10px 14px;min-height:44px}
 .topnav button.active{background:var(--teal-soft);color:var(--teal-dark)}
 .tg-mini{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;
   padding:10px 15px;border-radius:999px;min-height:44px;font-size:.92rem;white-space:nowrap;flex:none}
-@media (prefers-color-scheme:dark){.tg-mini{color:#0b2420}}
+@media (prefers-color-scheme:dark){.tg-mini{color:#3d0a1e}}
 @media(min-width:820px){.topnav{display:flex}.tg-mini{margin-left:8px}}
 
 /* views */
@@ -60,18 +69,18 @@ p{margin:0}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--navy);color:#eef6f4;border-radius:26px;padding:30px 24px;box-shadow:var(--shadow)}
-@media (prefers-color-scheme:dark){.hero{background:#12303d;color:#eef6f4}}
-.hero p.lead{color:#c7ddd8;max-width:34rem;margin-top:10px;font-size:1.05rem}
+@media (prefers-color-scheme:dark){.hero{background:#4a1f33;color:#eef6f4}}
+.hero p.lead{color:#f3c6d4;max-width:34rem;margin-top:10px;font-size:1.05rem}
 .hero-art{position:absolute;right:-30px;top:-30px;width:280px;opacity:.5;pointer-events:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative}
 .chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;min-height:48px;
   font-weight:800;text-decoration:none;font-size:.98rem}
-.btn-amber{background:var(--amber);color:#33230a}
+.btn-amber{background:var(--amber);color:#ffffff}
 .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
 .btn-teal{background:var(--teal);color:#fff}
-@media (prefers-color-scheme:dark){.btn-teal{color:#0b2420}}
+@media (prefers-color-scheme:dark){.btn-teal{color:#3d0a1e}}
 .btn-soft{background:var(--teal-soft);color:var(--teal-dark)}
 
 /* cards & grids */
@@ -80,7 +89,7 @@ p{margin:0}
 @media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
 .continue-card{display:grid;gap:16px;border-top:6px solid var(--amber)}
 @media(min-width:720px){.continue-card{grid-template-columns:1fr auto;align-items:center}}
-.lesson-tag{display:inline-block;background:var(--amber-soft);color:#8a5a12;border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:800;margin-bottom:8px}
+.lesson-tag{display:inline-block;background:var(--amber-soft);color:#a4133c;border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:800;margin-bottom:8px}
 @media (prefers-color-scheme:dark){.lesson-tag{color:var(--amber)}}
 .progress-track{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:14px;max-width:420px}
 .progress-fill{height:100%;width:12%;background:var(--teal);border-radius:999px}
@@ -92,7 +101,7 @@ p{margin:0}
 .flow-step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
 .flow-step::before{counter-increment:step;content:counter(step);width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;
   display:grid;place-items:center;font-weight:800;margin-bottom:10px}
-@media (prefers-color-scheme:dark){.flow-step::before{color:#0b2420}}
+@media (prefers-color-scheme:dark){.flow-step::before{color:#3d0a1e}}
 .flow-step p{color:var(--muted);font-size:.94rem;margin-top:4px}
 .flow-step .where{margin-top:10px;font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
 
@@ -104,7 +113,7 @@ p{margin:0}
 /* lesson */
 .lesson-hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
 .goal{background:var(--amber-soft);border-radius:14px;padding:14px 16px;margin-top:16px}
-.goal strong{color:#8a5a12} @media (prefers-color-scheme:dark){.goal strong{color:var(--amber)}}
+.goal strong{color:#a4133c} @media (prefers-color-scheme:dark){.goal strong{color:var(--amber)}}
 .lesson-block{margin-top:26px}
 .lesson-block>h3{font-size:1.2rem;margin-bottom:8px}
 .lesson-block p{margin-bottom:10px;max-width:46rem}
@@ -132,9 +141,9 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 .module-top{display:flex;align-items:center;gap:12px}
 .module-num{flex:none;width:42px;height:42px;border-radius:13px;background:var(--surface2);color:var(--teal-dark);display:grid;place-items:center;font-weight:800}
 .module.current{border-color:var(--amber);border-width:2px}
-.module.current .module-num{background:var(--amber);color:#33230a}
+.module.current .module-num{background:var(--amber);color:#ffffff}
 .status{margin-left:auto;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.status.now{color:#8a5a12} @media (prefers-color-scheme:dark){.status.now{color:var(--amber)}}
+.status.now{color:#a4133c} @media (prefers-color-scheme:dark){.status.now{color:var(--amber)}}
 .module p{color:var(--muted);font-size:.94rem}
 .module .topics{font-size:.88rem;color:var(--muted)}
 .module .topics span{display:inline-block;background:var(--surface2);border-radius:999px;padding:3px 10px;margin:3px 3px 0 0}
@@ -142,7 +151,7 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 /* library */
 .book{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start}
 .spine{width:64px;height:92px;border-radius:8px 12px 12px 8px;display:flex;flex-direction:column;justify-content:space-between;padding:9px;color:#fff;font-weight:800}
-.spine .init{font-family:"Source Serif 4",serif;font-size:1.3rem;line-height:1}
+.spine .init{font-family:"DM Serif Display",serif;font-size:1.3rem;line-height:1}
 .spine .stage{font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;opacity:.9}
 .book h3{font-size:1rem}
 .book .author{color:var(--teal-dark);font-weight:700;font-size:.9rem}
@@ -152,7 +161,7 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 /* data lab */
 .pipeline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
 .pipeline span{background:var(--teal);color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;font-size:.9rem}
-@media (prefers-color-scheme:dark){.pipeline span{color:#0b2420}}
+@media (prefers-color-scheme:dark){.pipeline span{color:#3d0a1e}}
 .pipeline i{color:var(--muted);font-style:normal;font-weight:800}
 .tut .q{color:var(--teal-dark);font-weight:700;font-size:.92rem;margin-top:4px}
 .tut p{color:var(--muted);font-size:.94rem;margin-top:5px}
@@ -183,7 +192,7 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 .filter-row{display:flex;gap:8px;flex-wrap:wrap}
 .filter-row button{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;border-radius:999px;padding:10px 14px;min-height:44px}
 .filter-row button.active{background:var(--teal);border-color:var(--teal);color:#fff}
-@media (prefers-color-scheme:dark){.filter-row button.active{color:#0b2420}}
+@media (prefers-color-scheme:dark){.filter-row button.active{color:#3d0a1e}}
 .module-group{margin-top:26px}
 .module-group-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
 .module-group-head .count{margin-left:auto;color:var(--muted);font-size:.85rem;font-weight:700}
@@ -199,7 +208,7 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 .lesson-card.next{border:2px solid var(--amber)}
 .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .badge-done{background:var(--teal-soft);color:var(--teal-dark)}
-.badge-next{background:var(--amber-soft);color:#8a5a12}
+.badge-next{background:var(--amber-soft);color:#a4133c}
 @media (prefers-color-scheme:dark){.badge-next{color:var(--amber)}}
 .backbtn{border:0;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;border-radius:999px;padding:11px 18px;min-height:44px;margin-bottom:16px}
 .prevnext{display:grid;gap:10px;margin-top:22px}
@@ -211,13 +220,102 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Roses & pink: cute architectural design ===== */
+body{font-family:"Nunito",system-ui,sans-serif;background-color:var(--bg);
+  background-image:radial-gradient(circle,var(--dot) 1.6px,transparent 1.7px);background-size:26px 26px}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:.01em}
+h3{font-weight:900}
+.eyebrow{font-family:"Caveat",cursive;font-size:1.55rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--teal);margin-bottom:2px}
+.topbar{border-bottom:2px dashed var(--line)}
+.brand-mark{width:42px;height:47px;border-radius:999px 999px 14px 14px;
+  background:linear-gradient(180deg,#e75480,#c2184f);box-shadow:0 6px 14px rgba(194,24,79,.3)}
+.brand small{letter-spacing:.06em}
+.topnav button.active{background:var(--teal-soft);color:var(--teal-dark)}
+.tg-mini{background:linear-gradient(180deg,#e75480,#c2184f);color:#fff;box-shadow:0 6px 14px rgba(194,24,79,.28)}
+.hero{background:var(--hero-bg);color:var(--hero-ink);border:2px solid var(--line);border-radius:36px;
+  padding:56px 28px 36px;box-shadow:var(--shadow)}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:20px;
+  background:repeating-linear-gradient(90deg,#e75480 0 28px,#fff5f8 28px 56px);opacity:.9}
+.hero>*:not(.hero-art){position:relative;z-index:1}
+.hero h1{max-width:12ch}
+.hero p.lead{color:var(--hero-muted)}
+.hero .eyebrow{color:var(--teal)}
+.hero-art{width:235px;right:-52px;top:auto;bottom:-34px;opacity:.4}
+@media(min-width:820px){.hero{padding-right:355px}.hero-art{width:318px;right:30px;top:50%;bottom:auto;transform:translateY(-50%);opacity:1}}
+.chip{background:var(--hero-chip-bg);border:1.5px solid var(--hero-chip-line);color:var(--hero-ink);font-weight:700}
+.btn{box-shadow:0 7px 16px rgba(194,24,79,.22);transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-amber,.btn-teal{background:linear-gradient(180deg,#e75480,#c2184f);color:#fff}
+.btn-ghost{background:var(--hero-ghost-bg);color:var(--hero-ghost-ink);border:1.5px solid var(--hero-ghost-line)}
+.btn-soft{background:var(--teal-soft);color:var(--teal-dark);box-shadow:none}
+.card{border:1.5px solid var(--line);border-radius:24px}
+.continue-card{position:relative;overflow:hidden;border-top:1.5px solid var(--line);padding-top:38px}
+.continue-card::before{content:"";position:absolute;top:0;left:0;right:0;height:16px;
+  background:repeating-linear-gradient(90deg,#f2789f 0 24px,#fff5f8 24px 48px)}
+.lesson-tag{background:var(--amber-soft);border:1.5px dashed var(--accent)}
+.progress-track{background:var(--surface2)}
+.progress-fill{background:linear-gradient(90deg,var(--accent),var(--teal))}
+.flow-step{border:1.5px solid var(--line);border-radius:64px 64px 22px 22px;padding:26px 20px 20px;text-align:center}
+.flow-step::before{width:40px;height:45px;border-radius:999px 999px 12px 12px;margin:0 auto 12px;
+  background:linear-gradient(180deg,#e75480,#c2184f);color:#fff;font-weight:900}
+.flow-step .where{color:var(--teal)}
+.tg-banner{background:var(--teal-soft);border:2px dashed var(--accent);border-radius:28px}
+.roadmap{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:820px){.roadmap{grid-template-columns:repeat(4,1fr)}}
+.road-step{text-align:left;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);
+  border-radius:58px 58px 20px 20px;padding:22px 16px 16px;display:grid;gap:5px;align-content:start;
+  box-shadow:var(--shadow);min-height:44px;transition:transform .15s ease,border-color .15s ease}
+.road-step:hover{border-color:var(--accent);transform:translateY(-2px)}
+.road-num{width:34px;height:39px;border-radius:999px 999px 11px 11px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#e75480,#c2184f);color:#fff;font-weight:900}
+.road-step b{font-size:.98rem;line-height:1.3}
+.road-step small{color:var(--muted);font-weight:700}
+.lesson-hero{border:1.5px solid var(--line);border-radius:96px 96px 26px 26px;padding:40px 28px 28px}
+.goal{background:var(--amber-soft);border:1.5px dashed var(--accent);border-radius:18px}
+.steps li{border:1.5px solid var(--line);border-radius:18px}
+.steps b.num{width:32px;height:37px;border-radius:999px 999px 11px 11px;background:var(--teal-soft);color:var(--teal-dark);font-weight:900}
+details{border:1.5px solid var(--line);border-radius:18px}
+.practice-q{background:var(--rose-soft);border:1.5px solid var(--line);border-left:1.5px solid var(--line);border-radius:20px}
+.vs .weak{background:var(--rose-soft);border:1.5px dashed var(--accent);border-radius:18px}
+.vs .better{background:var(--teal-soft);border:1.5px solid var(--accent);border-radius:18px}
+.apply-box{background:var(--surface);border:2px dashed var(--accent);border-radius:20px;padding:18px}
+.check-box{background:var(--teal-soft);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:16px}
+.module{border-radius:64px 64px 22px 22px;padding-top:28px}
+.module-num{width:44px;height:49px;border-radius:999px 999px 13px 13px;background:var(--surface2);color:var(--teal-dark);font-weight:900}
+.module.current{border-color:var(--accent)}
+.module.current .module-num{background:linear-gradient(180deg,#e75480,#c2184f);color:#fff}
+.module .topics span{background:var(--surface2)}
+.spine{height:98px;border-radius:999px 999px 12px 12px;padding:16px 9px 11px;text-align:center;align-items:center}
+.spine .init{font-family:"DM Serif Display",serif}
+.pipeline span{background:linear-gradient(180deg,#e75480,#c2184f);color:#fff;box-shadow:0 5px 12px rgba(194,24,79,.25)}
+.time{background:var(--teal-soft);color:var(--teal-dark)}
+.searchbox{border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.filter-row button{border:1.5px solid var(--line)}
+.filter-row button.active{background:linear-gradient(180deg,#e75480,#c2184f);border-color:#c2184f;color:#fff}
+.lesson-card{border:1.5px solid var(--line);border-radius:72px 72px 22px 22px;padding:30px 20px 20px;
+  transition:transform .15s ease,border-color .15s ease}
+.lesson-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.lesson-card.done{border-color:var(--accent)}
+.lesson-card.next{border:2.5px solid var(--accent)}
+.badge-done{background:var(--teal-soft);color:var(--teal-dark)}
+.badge-next{background:var(--amber-soft);color:var(--teal-dark);border:1px dashed var(--accent)}
+.backbtn{background:var(--teal-soft);color:var(--teal-dark)}
+.prevnext button{border:1.5px solid var(--line);border-radius:18px}
+.no-results{border:1.5px dashed var(--accent);border-radius:24px}
+.bottomnav{border-top:2px dashed var(--line)}
+.bottomnav button{border-radius:16px;margin:6px 3px;min-height:50px}
+.bottomnav button.active{background:var(--teal-soft);color:var(--teal-dark)}
+footer{border-top:2px dashed var(--line)}
+:focus-visible{outline:3px solid var(--accent)}
+@media (prefers-reduced-motion:reduce){.btn,.road-step,.lesson-card{transition:none}.btn:hover,.road-step:hover,.lesson-card:hover{transform:none}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <div class="brand"><span class="brand-mark">P</span><span>Research Classroom<small>Project Management · Patience</small></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><g fill="#ffd6e4"><circle cx="12" cy="7" r="3.4"/><circle cx="7.6" cy="10.6" r="3.4"/><circle cx="16.4" cy="10.6" r="3.4"/><circle cx="9.2" cy="15" r="3.4"/><circle cx="14.8" cy="15" r="3.4"/></g><circle cx="12" cy="11.4" r="3" fill="#fff"/><path d="M12 14.4c0 2.4-.6 4-1.8 5.4" stroke="#b7d9b0" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M11 17.6c-1.8.2-3-.6-3.6-2.2 1.8-.2 3 .6 3.6 2.2z" fill="#b7d9b0"/></svg></span><span>Research Classroom<small>Project Management · Patience</small></span></div>
     <nav class="topnav" aria-label="Classroom sections">
       <button data-view="home" class="active">Home</button>
       <button data-view="learn">Lessons</button>
@@ -235,11 +333,25 @@ footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color
 <!-- ============ HOME ============ -->
 <section class="view active" id="view-home">
   <div class="hero">
-    <svg class="hero-art" viewBox="0 0 300 300" aria-hidden="true"><circle cx="230" cy="70" r="120" fill="none" stroke="#e9a13b" stroke-width="2"/><circle cx="230" cy="70" r="84" fill="none" stroke="#7fc9bb" stroke-width="2"/><circle cx="230" cy="70" r="48" fill="none" stroke="#ffffff" stroke-width="2"/><circle cx="230" cy="70" r="10" fill="#e9a13b"/></svg>
-    <p class="eyebrow" style="color:var(--amber)">Welcome, Patience</p>
+    <svg class="hero-art" viewBox="0 0 340 390" aria-hidden="true">
+<defs><linearGradient id="roseSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3ee"/><stop offset="1" stop-color="#fff7fa"/></linearGradient></defs>
+<path d="M70 372 V152 A100 100 0 0 1 270 152 V372 Z" fill="#fff7fa" stroke="#e75480" stroke-width="5"/>
+<path d="M88 372 V160 A82 82 0 0 1 252 160 V372 Z" fill="url(#roseSky)"/>
+<circle cx="212" cy="150" r="24" fill="#ffb3c6"/>
+<ellipse cx="118" cy="356" rx="74" ry="42" fill="#cfe3c2"/>
+<ellipse cx="232" cy="362" rx="76" ry="46" fill="#b7d9b0"/>
+<path d="M170 80 V372 M90 238 H250" stroke="#ffffff" stroke-width="7"/>
+<circle cx="86" cy="66" r="17" fill="#e75480" stroke="#e75480" stroke-width="2.5"/><circle cx="114" cy="66" r="17" fill="#fff5f8" stroke="#e75480" stroke-width="2.5"/><circle cx="142" cy="66" r="17" fill="#e75480" stroke="#e75480" stroke-width="2.5"/><circle cx="170" cy="66" r="17" fill="#fff5f8" stroke="#e75480" stroke-width="2.5"/><circle cx="198" cy="66" r="17" fill="#e75480" stroke="#e75480" stroke-width="2.5"/><circle cx="226" cy="66" r="17" fill="#fff5f8" stroke="#e75480" stroke-width="2.5"/><circle cx="254" cy="66" r="17" fill="#e75480" stroke="#e75480" stroke-width="2.5"/>
+<path d="M62 372 C48 300 58 240 44 176" stroke="#7ba873" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M278 372 C292 306 282 252 296 196" stroke="#7ba873" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="#8fbf87"><ellipse cx="52" cy="286" rx="15" ry="8" transform="rotate(-32 52 286)"/><ellipse cx="50" cy="222" rx="15" ry="8" transform="rotate(28 50 222)"/><ellipse cx="290" cy="292" rx="15" ry="8" transform="rotate(32 290 292)"/><ellipse cx="292" cy="238" rx="15" ry="8" transform="rotate(-28 292 238)"/></g>
+<g><circle cx="48" cy="307" r="11" fill="#ff8fab"/><circle cx="36" cy="321" r="11" fill="#ff8fab"/><circle cx="60" cy="321" r="11" fill="#ff8fab"/><circle cx="48" cy="318" r="9" fill="#ffd6e4"/><circle cx="48" cy="318" r="5" fill="#c2184f"/></g><g><circle cx="44" cy="177" r="9" fill="#ff8fab"/><circle cx="33" cy="189" r="9" fill="#ff8fab"/><circle cx="55" cy="189" r="9" fill="#ff8fab"/><circle cx="44" cy="186" r="8" fill="#ffd6e4"/><circle cx="44" cy="186" r="4" fill="#c2184f"/></g><g><circle cx="292" cy="319" r="11" fill="#ff8fab"/><circle cx="280" cy="333" r="11" fill="#ff8fab"/><circle cx="304" cy="333" r="11" fill="#ff8fab"/><circle cx="292" cy="330" r="9" fill="#ffd6e4"/><circle cx="292" cy="330" r="5" fill="#c2184f"/></g><g><circle cx="298" cy="199" r="9" fill="#ff8fab"/><circle cx="288" cy="211" r="9" fill="#ff8fab"/><circle cx="308" cy="211" r="9" fill="#ff8fab"/><circle cx="298" cy="208" r="8" fill="#ffd6e4"/><circle cx="298" cy="208" r="4" fill="#c2184f"/></g><g><circle cx="170" cy="58" r="8" fill="#ff8fab"/><circle cx="161" cy="69" r="8" fill="#ff8fab"/><circle cx="179" cy="69" r="8" fill="#ff8fab"/><circle cx="170" cy="66" r="7" fill="#ffd6e4"/><circle cx="170" cy="66" r="4" fill="#c2184f"/></g>
+<rect x="50" y="362" width="240" height="17" rx="8.5" fill="#c2184f"/>
+</svg>
+    <p class="eyebrow">Welcome, Patience</p>
     <h1>Learn research,<br>one clear step at a time.</h1>
-    <p class="lead">A friendly classroom for your master’s in project management. Ten modules and 30 lessons, real project examples, and practice you type yourself.</p>
-    <div class="chips"><span class="chip">10 modules · 30 lessons</span><span class="chip">Simple English</span><span class="chip">Project examples</span><span class="chip">Data analysis included</span></div>
+    <p class="lead">A friendly classroom for your master’s in project management. Ten modules and 30 lessons that take you from choosing a topic to defending your thesis next year, with real project examples and practice you type yourself.</p>
+    <div class="chips"><span class="chip">10 modules · 30 lessons</span><span class="chip">Simple English</span><span class="chip">Topic to defence</span><span class="chip">Data analysis included</span></div>
     <div class="hero-actions">
       <button class="btn btn-amber" data-open-lesson="2">Continue with Lesson 2 →</button>
       <button class="btn btn-ghost" data-goto="learn">Browse all lessons</button>
@@ -267,6 +379,21 @@ footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color
       <div class="flow-step"><h3>Type your answers</h3><p>Send your practice answers on Telegram, in your own words.</p><p class="where">Telegram</p></div>
       <div class="flow-step"><h3>Get feedback</h3><p>Your teacher replies on Telegram with guidance and the next step.</p><p class="where">Telegram</p></div>
       <div class="flow-step"><h3>Progress is recorded</h3><p>Your teacher keeps your progress record, so you only focus on learning.</p><p class="where">Teacher</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><div><p class="eyebrow">Your thesis journey</p><h2>From topic to defence, step by step</h2></div></div>
+    <p class="muted" style="margin-bottom:14px;max-width:44rem">This is the order your real thesis will follow. Tap any stage to open its first lesson. The proposal (Lesson 25) comes after your design, so when your supervisor asks for it, your topic, literature and design are already ready. A stage is finished only when you can <b>explain it in your own words</b> on Telegram — if not yet, we redo that practice together, kindly.</p>
+    <div class="roadmap">
+      <button class="road-step" data-open-lesson="4"><span class="road-num">1</span><b>Choose your topic</b><small>Lessons 4–6</small></button>
+      <button class="road-step" data-open-lesson="7"><span class="road-num">2</span><b>Read the literature</b><small>Lessons 7–9</small></button>
+      <button class="road-step" data-open-lesson="10"><span class="road-num">3</span><b>Plan your design</b><small>Lessons 10–12</small></button>
+      <button class="road-step" data-open-lesson="25"><span class="road-num">4</span><b>Write the proposal</b><small>Lesson 25</small></button>
+      <button class="road-step" data-open-lesson="13"><span class="road-num">5</span><b>Collect data, ethically</b><small>Lessons 13–18</small></button>
+      <button class="road-step" data-open-lesson="19"><span class="road-num">6</span><b>Analyse: figures &amp; tests</b><small>Lessons 19–24</small></button>
+      <button class="road-step" data-open-lesson="26"><span class="road-num">7</span><b>Results, discussion, conclusions</b><small>Lessons 26–27</small></button>
+      <button class="road-step" data-open-lesson="30"><span class="road-num">8</span><b>Defend with confidence</b><small>Lesson 30</small></button>
     </div>
   </div>
 
@@ -310,7 +437,7 @@ footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color
 <section class="view" id="view-path">
   <p class="eyebrow">Learning path</p>
   <h2>From first question to dissertation</h2>
-  <p class="muted" style="margin:8px 0 20px;max-width:40rem">Ten modules, 30 lessons, in order. Every lesson is open to read here; send each practice on Telegram before moving to the next. Your teacher guides the pace.</p>
+  <p class="muted" style="margin:8px 0 20px;max-width:40rem">Ten modules, 30 lessons, in order. Every lesson is open to read here; send each practice on Telegram before moving to the next, and be ready to explain one answer in your own words — that explain-or-redo check is how we know a lesson is truly yours. Your teacher guides the pace.</p>
   <div class="grid grid-2" id="modules"></div>
 </section>
 
@@ -335,16 +462,16 @@ footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color
       <svg viewBox="0 0 460 260" role="img" aria-label="Example bar chart showing average delay in weeks for water, road, school and health projects">
         <line x1="55" y1="215" x2="440" y2="215" stroke="var(--line)" stroke-width="2"/>
         <line x1="55" y1="25" x2="55" y2="215" stroke="var(--line)" stroke-width="2"/>
-        <g font-family="Libre Franklin,sans-serif" font-size="13" fill="var(--muted)">
+        <g font-family="Nunito,sans-serif" font-size="13" fill="var(--muted)">
           <text x="30" y="220">0</text><text x="24" y="160">4</text><text x="24" y="105">8</text><text x="18" y="50">12</text>
           <text x="82" y="238">Water</text><text x="178" y="238">Road</text><text x="268" y="238">School</text><text x="362" y="238">Health</text>
           <text x="8" y="20">Weeks late (average)</text>
         </g>
-        <rect x="78" y="88" width="52" height="127" rx="6" fill="#0e6e63"/>
-        <rect x="174" y="60" width="52" height="155" rx="6" fill="#e9a13b"/>
-        <rect x="270" y="130" width="52" height="85" rx="6" fill="#173a4d"/>
-        <rect x="366" y="104" width="52" height="111" rx="6" fill="#7fb3a8"/>
-        <g font-family="Libre Franklin,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">
+        <rect x="78" y="88" width="52" height="127" rx="6" fill="#b03060"/>
+        <rect x="174" y="60" width="52" height="155" rx="6" fill="#c2436f"/>
+        <rect x="270" y="130" width="52" height="85" rx="6" fill="#7a1f3d"/>
+        <rect x="366" y="104" width="52" height="111" rx="6" fill="#f2789f"/>
+        <g font-family="Nunito,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">
           <text x="94" y="78">9</text><text x="188" y="50">11</text><text x="286" y="120">6</text><text x="382" y="94">8</text>
         </g>
       </svg>
@@ -438,16 +565,16 @@ document.getElementById('modules').innerHTML=modules.map(function(m,i){
  m[2].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div><div><button class="btn btn-soft" data-open-module="'+(i+1)+'">Open Module '+(i+1)+' lessons</button></div></div>'}).join('');
 
 var books=[
- ["K","Start here","Kumar, R.","Research Methodology: A Step-by-Step Guide for Beginners","The friendliest first book. Plain language, small steps, made for beginners.","Read first: planning a study, step by step.","#0e6e63"],
- ["S","Start here","Saunders, Lewis & Thornhill","Research Methods for Business Students","The classic guide for business and management students, with clear diagrams.","Use for: choosing your approach and design.","#173a4d"],
- ["C","Core","Creswell & Creswell","Research Design: Qualitative, Quantitative, and Mixed Methods Approaches","Shows how to match your question to the right design, with strong examples.","Use for: design choices and proposal structure.","#8a5a12"],
- ["B","Core","Bryman","Social Research Methods","Deep, trusted coverage of methods, ethics, and analysing qualitative data.","Use for: interviews, ethics, and deeper reading.","#5b4a8a"],
- ["P","Projects","Project Management Institute (PMI)","A Guide to the Project Management Body of Knowledge (PMBOK® Guide)","The standard reference for project language: scope, time, cost, risk, stakeholders.","Use for: correct project terms in your writing.","#0a4f47"],
- ["G","Projects","Gray & Larson","Project Management: The Managerial Process","Practical and readable, with real project stories and planning tools.","Use for: planning, scheduling, and team topics.","#a34a2e"],
- ["K","Projects","Kerzner, H.","Project Management: A Systems Approach to Planning, Scheduling, and Controlling","A detailed classic on how organisations plan and control projects.","Use for: control, monitoring, and maturity topics.","#2e5a7b"],
- ["M","Projects","Meredith, Shafer & Mantel","Project Management: A Managerial Approach","Connects project decisions to management thinking, with helpful cases.","Use for: leadership and decision topics.","#6b7b2e"],
- ["P","Data","Pallant, J.","SPSS Survival Manual","Step-by-step SPSS with screenshots: click, check, interpret. Very beginner friendly.","Use for: your first SPSS analyses.","#93335c"],
- ["F","Data","Field, A.","Discovering Statistics Using IBM SPSS Statistics","Statistics explained with humour and clear examples, from basics to advanced.","Use for: understanding tests, not just clicking.","#3c3c8c"]];
+ ["K","Start here","Kumar, R.","Research Methodology: A Step-by-Step Guide for Beginners","The friendliest first book. Plain language, small steps, made for beginners.","Read first: planning a study, step by step.","#b03060"],
+ ["S","Start here","Saunders, Lewis & Thornhill","Research Methods for Business Students","The classic guide for business and management students, with clear diagrams.","Use for: choosing your approach and design.","#7a1f3d"],
+ ["C","Core","Creswell & Creswell","Research Design: Qualitative, Quantitative, and Mixed Methods Approaches","Shows how to match your question to the right design, with strong examples.","Use for: design choices and proposal structure.","#a4133c"],
+ ["B","Core","Bryman","Social Research Methods","Deep, trusted coverage of methods, ethics, and analysing qualitative data.","Use for: interviews, ethics, and deeper reading.","#8e3a5b"],
+ ["P","Projects","Project Management Institute (PMI)","A Guide to the Project Management Body of Knowledge (PMBOK® Guide)","The standard reference for project language: scope, time, cost, risk, stakeholders.","Use for: correct project terms in your writing.","#6d2e4a"],
+ ["G","Projects","Gray & Larson","Project Management: The Managerial Process","Practical and readable, with real project stories and planning tools.","Use for: planning, scheduling, and team topics.","#c2436f"],
+ ["K","Projects","Kerzner, H.","Project Management: A Systems Approach to Planning, Scheduling, and Controlling","A detailed classic on how organisations plan and control projects.","Use for: control, monitoring, and maturity topics.","#9d2c54"],
+ ["M","Projects","Meredith, Shafer & Mantel","Project Management: A Managerial Approach","Connects project decisions to management thinking, with helpful cases.","Use for: leadership and decision topics.","#7c2d4e"],
+ ["P","Data","Pallant, J.","SPSS Survival Manual","Step-by-step SPSS with screenshots: click, check, interpret. Very beginner friendly.","Use for: your first SPSS analyses.","#be185d"],
+ ["F","Data","Field, A.","Discovering Statistics Using IBM SPSS Statistics","Statistics explained with humour and clear examples, from basics to advanced.","Use for: understanding tests, not just clicking.","#5c2740"]];
 document.getElementById('books').innerHTML=books.map(function(b,i){
  return '<div class="card book"><div class="spine" style="background:'+b[6]+'"><span class="init">'+b[0]+'</span><span class="stage">'+(i+1)+' · '+b[1]+'</span></div>'+
  '<div><p class="author">'+b[2]+'</p><h3>'+b[3]+'</h3><p>'+b[4]+'</p><p class="focus">'+b[5]+'</p></div></div>'}).join('');
@@ -920,6 +1047,17 @@ function showCatalogue(){
  document.getElementById('lesson-catalogue').hidden=false;
  renderLessonList();
 }
+var stageApply=[
+"Write your first research question, then improve it: name who, where, and the outcome. Three to five typed lines is enough.",
+"List three project problems you care about, and circle the one you can really reach with participants or records. Say why.",
+"Choose one trustworthy source on your topic idea and write three notes from it in your own words, with its author and year.",
+"Write your question, then say which design fits it — survey, case study, interviews, or mixed — and why, in three sentences.",
+"Draft five questionnaire items or five interview questions for your topic. One idea per question, simple words.",
+"Name your population, who will actually take part, and how you will ask permission and protect their answers.",
+"Write a small codebook for five of your questions: each answer choice and its number, ready for cleaning later.",
+"Say which chart and which test would suit your question, and what each would show. One sentence each.",
+"Outline your proposal or your findings chapter as headings with one line under each — your structure, your words.",
+"Write your dissertation plan as six stages with rough months, and two examiner questions you want to practise answering."];
 function openLesson(n){
  var L=lessons[n-1]; if(!L)return;
  var steps=L[6].map(function(st,i){return '<li><b class="num">'+(i+1)+'</b><div>'+esc(st)+'</div></li>'}).join('');
@@ -940,7 +1078,9 @@ function openLesson(n){
  '<div class="lesson-block"><h3>4 · Weak example, better example</h3><div class="vs"><div class="weak"><h4>Weak</h4><p>'+esc(L[7])+'</p></div><div class="better"><h4>Better</h4><p>'+esc(L[8])+'</p></div></div></div>'+
  '<div class="lesson-block"><h3>5 · Common mistakes — avoid these</h3><ul class="clean">'+mistakes+'</ul></div>'+
  '<div class="lesson-block"><h3>6 · Remember this</h3><div class="card" style="background:var(--surface2);box-shadow:none"><p><b>'+esc(L[10])+'</b></p></div></div>'+
- '<div class="lesson-block"><h3>7 · Practice — type your answers on Telegram</h3><p class="muted">Think first, then write in your own words. Open the guidance only after you try. Send your answers before moving to the next lesson.</p>'+practice+
+ '<div class="lesson-block"><h3>7 · For your own project</h3><div class="apply-box"><p>'+esc(stageApply[L[0]-1])+'</p><p class="small muted" style="margin-top:6px">This is your thinking, typed by you on Telegram. Your teacher guides and checks it — nobody writes your thesis for you, and that is exactly how you will be ready to defend it.</p></div></div>'+
+ '<div class="lesson-block"><h3>8 · Practice — type your answers on Telegram</h3><p class="muted">Type every answer yourself, in your own words: no pasting, no AI answers. Mistakes are welcome; copied perfection teaches nothing. Open the guidance only after you try, and send your answers before moving to the next lesson.</p>'+practice+
+ '<div class="check-box"><b>Explain-or-redo check:</b> after you send, your teacher may ask you to explain one answer in your own words. If you can, the lesson is complete. If not yet, you redo that question with guidance — that is normal, and it is how learning becomes yours.</div>'+
  '<div class="tg-banner" style="margin-top:20px"><div><h3 style="font-size:1.15rem">Ready? Send Lesson '+n+' answers on Telegram</h3><p>Type them yourself, in your own words. Feedback will come back to you on Telegram.</p></div><a class="btn btn-teal" href="https://t.me/Obssession_bot" target="_blank" rel="noopener">Send answers ↗</a></div></div>'+
  '<div class="lesson-block"><h3>Sources for this lesson</h3><p class="sources">'+esc(L[12])+'</p><p class="small muted" style="margin-top:6px">Lesson notes are original summaries written for you. Always read and cite the original books in your own academic work.</p></div>'+
  '<div class="prevnext">'+prev+next+'</div>';
