@@ -8,56 +8,53 @@
 <title>Patience Project Management Research Student Classroom</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Serif+Display&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#fff5f8; --surface:#fffdfd; --surface2:#ffe7ef; --ink:#4a2432; --muted:#85566a;
-  --line:#f2c9d7; --teal:#c2184f; --teal-dark:#9d1c4e; --teal-soft:#ffe0eb;
-  --amber:#f7a8b8; --amber-soft:#ffe9f0; --navy:#7a1f3d; --rose:#d94f7a; --rose-soft:#ffeef3;
-  --accent:#e75480; --on-primary:#ffffff; --dot:rgba(231,84,128,.16);
-  --hero-bg:linear-gradient(135deg,#ffe0ec 0%,#fff0f5 55%,#ffd3e4 100%);
-  --hero-ink:#571c33; --hero-muted:#7c4356; --hero-chip-bg:rgba(255,255,255,.65);
-  --hero-chip-line:#eda9c0; --hero-ghost-bg:rgba(255,255,255,.75); --hero-ghost-ink:#9d1c4e; --hero-ghost-line:#eda9c0;
-  --shadow:0 12px 30px rgba(190,24,93,.13); --radius:24px;
+  --bg:#fbf7f8; --surface:#ffffff; --surface2:#f5ebee; --ink:#2f2329; --muted:#6f5963;
+  --line:#e7d8de; --teal:#7d3350; --teal-dark:#62263f; --teal-soft:#f7eaf0;
+  --amber:#a35d74; --amber-soft:#faf1f4; --navy:#3a2731; --rose:#96606f; --rose-soft:#faf2f5;
+  --accent:#a35d74; --on-primary:#ffffff;
+  --hero-bg:linear-gradient(180deg,#ffffff 0%,#faf2f5 100%);
+  --hero-ink:#2f2329; --hero-muted:#6f5963; --hero-chip-bg:#ffffff;
+  --hero-chip-line:#e7d8de; --hero-ghost-bg:#ffffff; --hero-ghost-ink:#62263f; --hero-ghost-line:#ddc3cd;
+  --shadow:0 1px 2px rgba(58,39,49,.05),0 10px 28px rgba(58,39,49,.05); --radius:16px;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#241118;--surface:#331a24;--surface2:#42222f;--ink:#ffeef4;--muted:#e0afc0;--line:#5c3142;
-  --teal:#ff8fab;--teal-dark:#ffb3c6;--teal-soft:#4a2436;--amber:#ffc2d1;--amber-soft:#46202f;
-  --navy:#ffb3c6;--rose:#ff9eb8;--rose-soft:#3d1c2a;--accent:#ff8fab;--on-primary:#3d0a1e;
-  --dot:rgba(255,143,171,.14);
-  --hero-bg:linear-gradient(135deg,#4a1f33 0%,#3a1828 55%,#2c1220 100%);
-  --hero-ink:#ffeef4;--hero-muted:#f3c6d4;--hero-chip-bg:rgba(255,255,255,.08);
-  --hero-chip-line:rgba(255,179,198,.45);--hero-ghost-bg:rgba(255,255,255,.1);--hero-ghost-ink:#ffeef4;--hero-ghost-line:rgba(255,179,198,.5);
-  --shadow:0 12px 30px rgba(0,0,0,.4)}
+  :root{--bg:#1c1418;--surface:#251b20;--surface2:#2f2229;--ink:#f4e9ed;--muted:#c9adb7;--line:#3e2d35;
+  --teal:#d8a0b4;--teal-dark:#eec3d1;--teal-soft:#37242e;--amber:#d8a0b4;--amber-soft:#34222b;
+  --navy:#eec3d1;--rose:#d8a0b4;--rose-soft:#2e2027;--accent:#d8a0b4;--on-primary:#2a121e;
+  --hero-bg:linear-gradient(180deg,#2a1e24 0%,#21171c 100%);
+  --hero-ink:#f4e9ed;--hero-muted:#d3b6c0;--hero-chip-bg:rgba(255,255,255,.05);
+  --hero-chip-line:#4a3540;--hero-ghost-bg:rgba(255,255,255,.05);--hero-ghost-ink:#eec3d1;--hero-ghost-line:#553e4a;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.25)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.55;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.6;
   padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 a{color:var(--teal-dark)}
 button{font:inherit;cursor:pointer}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 h1,h2,h3{line-height:1.18;margin:0}
-h1{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.01em}
-h2{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(1.5rem,4vw,2.1rem)}
-h3{font-size:1.05rem}
+h1{font-family:"Newsreader",Georgia,serif;font-weight:560;font-size:clamp(2.1rem,5.5vw,3.2rem);letter-spacing:-.01em}
+h2{font-family:"Newsreader",Georgia,serif;font-weight:560;font-size:clamp(1.55rem,4vw,2.05rem)}
+h3{font-size:1.02rem;font-weight:700}
 p{margin:0}
 .muted{color:var(--muted)} .small{font-size:.9rem}
 
 /* top bar */
 .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:14px;min-height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
-.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:1.15rem;flex:none}
-@media (prefers-color-scheme:dark){.brand-mark{color:#3d0a1e}}
-.brand small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--teal-soft);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.brand small{display:block;font-weight:550;color:var(--muted);font-size:.74rem;white-space:nowrap}
 .topnav{margin-left:auto;display:none;gap:4px}
-.topnav button,.bottomnav button{border:0;background:transparent;color:var(--muted);font-weight:700;border-radius:999px;padding:10px 14px;min-height:44px}
+.topnav button,.bottomnav button{border:0;background:transparent;color:var(--muted);font-weight:650;border-radius:8px;padding:10px 14px;min-height:44px}
 .topnav button.active{background:var(--teal-soft);color:var(--teal-dark)}
-.tg-mini{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;
-  padding:10px 15px;border-radius:999px;min-height:44px;font-size:.92rem;white-space:nowrap;flex:none}
-@media (prefers-color-scheme:dark){.tg-mini{color:#3d0a1e}}
+.tg-mini{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--teal);color:var(--on-primary);text-decoration:none;font-weight:700;
+  padding:10px 15px;border-radius:10px;min-height:44px;font-size:.92rem;white-space:nowrap;flex:none}
 @media(min-width:820px){.topnav{display:flex}.tg-mini{margin-left:8px}}
 
 /* views */
@@ -65,55 +62,52 @@ p{margin:0}
 .view.active{display:block}
 .section{margin-top:34px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
-.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.eyebrow{font-size:.85rem;font-weight:650;letter-spacing:.02em;color:var(--teal);margin-bottom:6px}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:var(--navy);color:#eef6f4;border-radius:26px;padding:30px 24px;box-shadow:var(--shadow)}
-@media (prefers-color-scheme:dark){.hero{background:#4a1f33;color:#eef6f4}}
-.hero p.lead{color:#f3c6d4;max-width:34rem;margin-top:10px;font-size:1.05rem}
-.hero-art{position:absolute;right:-30px;top:-30px;width:280px;opacity:.5;pointer-events:none}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative}
-.chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;min-height:48px;
-  font-weight:800;text-decoration:none;font-size:.98rem}
-.btn-amber{background:var(--amber);color:#ffffff}
-.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
-.btn-teal{background:var(--teal);color:#fff}
-@media (prefers-color-scheme:dark){.btn-teal{color:#3d0a1e}}
+.hero{background:var(--hero-bg);color:var(--hero-ink);border:1px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,44px);box-shadow:var(--shadow)}
+.hero h1{max-width:21ch}
+.hero p.lead{color:var(--hero-muted);max-width:42rem;margin-top:12px;font-size:1.05rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chip{background:var(--hero-chip-bg);border:1px solid var(--hero-chip-line);color:var(--hero-ink);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 19px;min-height:48px;
+  font-weight:700;text-decoration:none;font-size:.98rem}
+.btn-amber{background:var(--teal);color:var(--on-primary)}
+.btn-ghost{background:var(--hero-ghost-bg);color:var(--hero-ghost-ink);border:1px solid var(--hero-ghost-line)}
+.btn-teal{background:var(--teal);color:var(--on-primary)}
 .btn-soft{background:var(--teal-soft);color:var(--teal-dark)}
 
 /* cards & grids */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:14px}
 @media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
-.continue-card{display:grid;gap:16px;border-top:6px solid var(--amber)}
+.continue-card{display:grid;gap:16px}
 @media(min-width:720px){.continue-card{grid-template-columns:1fr auto;align-items:center}}
-.lesson-tag{display:inline-block;background:var(--amber-soft);color:#a4133c;border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:800;margin-bottom:8px}
+.lesson-tag{display:inline-block;background:var(--amber-soft);color:var(--teal-dark);border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:700;margin-bottom:8px}
 @media (prefers-color-scheme:dark){.lesson-tag{color:var(--amber)}}
 .progress-track{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:14px;max-width:420px}
-.progress-fill{height:100%;width:12%;background:var(--teal);border-radius:999px}
+.progress-fill{height:100%;width:12%;background:var(--accent);border-radius:999px}
 .progress-note{font-size:.85rem;color:var(--muted);margin-top:6px}
 
 /* how it works */
 .flow{display:grid;gap:12px;counter-reset:step}
 @media(min-width:820px){.flow{grid-template-columns:repeat(4,1fr)}}
 .flow-step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
-.flow-step::before{counter-increment:step;content:counter(step);width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;
-  display:grid;place-items:center;font-weight:800;margin-bottom:10px}
-@media (prefers-color-scheme:dark){.flow-step::before{color:#3d0a1e}}
+.flow-step::before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--on-primary);
+  display:grid;place-items:center;font-weight:700;margin-bottom:10px}
 .flow-step p{color:var(--muted);font-size:.94rem;margin-top:4px}
-.flow-step .where{margin-top:10px;font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+.flow-step .where{margin-top:10px;font-size:.85rem;font-weight:650;color:var(--teal)}
 
 /* telegram banner */
-.tg-banner{background:var(--teal-soft);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:14px}
+.tg-banner{background:var(--teal-soft);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:14px}
 @media(min-width:720px){.tg-banner{grid-template-columns:1fr auto;align-items:center}}
 .tg-banner p{color:var(--muted);margin-top:5px;max-width:36rem}
 
 /* lesson */
-.lesson-hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
-.goal{background:var(--amber-soft);border-radius:14px;padding:14px 16px;margin-top:16px}
-.goal strong{color:#a4133c} @media (prefers-color-scheme:dark){.goal strong{color:var(--amber)}}
+.lesson-hero{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow)}
+.goal{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:16px}
+.goal strong{color:var(--teal-dark)} @media (prefers-color-scheme:dark){.goal strong{color:var(--amber)}}
 .lesson-block{margin-top:26px}
 .lesson-block>h3{font-size:1.2rem;margin-bottom:8px}
 .lesson-block p{margin-bottom:10px;max-width:46rem}
@@ -131,7 +125,7 @@ th{background:var(--surface2)} tr:last-child td{border-bottom:0}
 details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-top:10px}
 summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;display:flex;align-items:center}
 details .inside{padding:0 0 14px;color:var(--muted)}
-.practice-q{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:14px;padding:16px 18px;margin-top:12px}
+.practice-q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}
 .practice-q details{border:0;padding:0;margin-top:6px;background:transparent}
 .practice-q summary{color:var(--teal-dark);padding:8px 0}
 .sources{font-size:.92rem;color:var(--muted)} .sources li{margin:5px 0}
@@ -139,19 +133,19 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 /* path */
 .module{display:grid;gap:6px}
 .module-top{display:flex;align-items:center;gap:12px}
-.module-num{flex:none;width:42px;height:42px;border-radius:13px;background:var(--surface2);color:var(--teal-dark);display:grid;place-items:center;font-weight:800}
-.module.current{border-color:var(--amber);border-width:2px}
-.module.current .module-num{background:var(--amber);color:#ffffff}
-.status{margin-left:auto;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.status.now{color:#a4133c} @media (prefers-color-scheme:dark){.status.now{color:var(--amber)}}
+.module-num{flex:none;width:40px;height:40px;border-radius:10px;background:var(--surface2);color:var(--teal-dark);display:grid;place-items:center;font-weight:700}
+.module.current{border-color:var(--accent)}
+.module.current .module-num{background:var(--teal);color:var(--on-primary)}
+.status{margin-left:auto;font-size:.82rem;font-weight:650;color:var(--muted);white-space:nowrap}
+.status.now{color:var(--teal-dark)} @media (prefers-color-scheme:dark){.status.now{color:var(--amber)}}
 .module p{color:var(--muted);font-size:.94rem}
 .module .topics{font-size:.88rem;color:var(--muted)}
 .module .topics span{display:inline-block;background:var(--surface2);border-radius:999px;padding:3px 10px;margin:3px 3px 0 0}
 
 /* library */
 .book{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start}
-.spine{width:64px;height:92px;border-radius:8px 12px 12px 8px;display:flex;flex-direction:column;justify-content:space-between;padding:9px;color:#fff;font-weight:800}
-.spine .init{font-family:"DM Serif Display",serif;font-size:1.3rem;line-height:1}
+.spine{width:64px;height:92px;border-radius:6px 10px 10px 6px;display:flex;flex-direction:column;justify-content:space-between;padding:10px;color:#fff;font-weight:700}
+.spine .init{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;line-height:1}
 .spine .stage{font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;opacity:.9}
 .book h3{font-size:1rem}
 .book .author{color:var(--teal-dark);font-weight:700;font-size:.9rem}
@@ -160,9 +154,8 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 
 /* data lab */
 .pipeline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
-.pipeline span{background:var(--teal);color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;font-size:.9rem}
-@media (prefers-color-scheme:dark){.pipeline span{color:#3d0a1e}}
-.pipeline i{color:var(--muted);font-style:normal;font-weight:800}
+.pipeline span{background:var(--teal);color:var(--on-primary);font-weight:700;border-radius:10px;padding:8px 14px;font-size:.9rem}
+.pipeline i{color:var(--muted);font-style:normal;font-weight:700}
 .tut .q{color:var(--teal-dark);font-weight:700;font-size:.92rem;margin-top:4px}
 .tut p{color:var(--muted);font-size:.94rem;margin-top:5px}
 .tut .meta{margin-top:10px;font-size:.85rem;display:flex;gap:6px;flex-wrap:wrap}
@@ -173,7 +166,7 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 /* routine */
 .routine-row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
 .routine-row:last-child{border-bottom:0}
-.time{flex:none;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;border-radius:999px;padding:5px 12px;font-size:.85rem;min-width:86px;text-align:center}
+.time{flex:none;background:var(--teal-soft);color:var(--teal-dark);font-weight:700;border-radius:999px;padding:5px 12px;font-size:.85rem;min-width:86px;text-align:center}
 .routine-row p{color:var(--muted);font-size:.94rem}
 .rules li{margin:9px 0}
 .rules b{color:var(--teal-dark)}
@@ -187,30 +180,29 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 .bottomnav button.active{color:var(--teal-dark)}
 @media(min-width:820px){.bottomnav{display:none}body{padding-bottom:40px}}
 .lesson-tools{display:grid;gap:12px;margin:18px 0}
-.searchbox{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px}
+.searchbox{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 16px}
 .searchbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;min-height:44px;outline:none}
 .filter-row{display:flex;gap:8px;flex-wrap:wrap}
 .filter-row button{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;border-radius:999px;padding:10px 14px;min-height:44px}
-.filter-row button.active{background:var(--teal);border-color:var(--teal);color:#fff}
-@media (prefers-color-scheme:dark){.filter-row button.active{color:#3d0a1e}}
+.filter-row button.active{background:var(--teal);border-color:var(--teal);color:var(--on-primary)}
 .module-group{margin-top:26px}
 .module-group-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
 .module-group-head .count{margin-left:auto;color:var(--muted);font-size:.85rem;font-weight:700}
 .lesson-list{display:grid;gap:10px}
 @media(min-width:720px){.lesson-list{grid-template-columns:repeat(3,1fr)}}
 .lesson-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);color:var(--ink);display:grid;gap:8px;align-content:start;min-height:44px}
-.lesson-card:hover{border-color:var(--teal)}
-.lesson-card .no{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.lesson-card:hover{border-color:var(--accent)}
+.lesson-card .no{font-size:.82rem;font-weight:650;color:var(--teal)}
 .lesson-card h3{font-size:1.02rem}
 .lesson-card p{color:var(--muted);font-size:.9rem}
-.lesson-card .open{font-weight:800;color:var(--teal-dark);font-size:.9rem}
+.lesson-card .open{font-weight:700;color:var(--teal-dark);font-size:.9rem}
 .lesson-card.done{border-color:var(--teal)}
-.lesson-card.next{border:2px solid var(--amber)}
-.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.lesson-card.next{border-color:var(--accent)}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .badge-done{background:var(--teal-soft);color:var(--teal-dark)}
-.badge-next{background:var(--amber-soft);color:#a4133c}
+.badge-next{background:var(--amber-soft);color:var(--teal-dark)}
 @media (prefers-color-scheme:dark){.badge-next{color:var(--amber)}}
-.backbtn{border:0;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;border-radius:999px;padding:11px 18px;min-height:44px;margin-bottom:16px}
+.backbtn{border:0;background:var(--teal-soft);color:var(--teal-dark);font-weight:700;border-radius:10px;padding:11px 18px;min-height:44px;margin-bottom:16px}
 .prevnext{display:grid;gap:10px;margin-top:22px}
 @media(min-width:720px){.prevnext{grid-template-columns:1fr 1fr}}
 .prevnext button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font-weight:700;min-height:44px}
@@ -218,104 +210,33 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 .prevnext button.nextbtn{text-align:right}
 .no-results{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;color:var(--muted)}
 footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* ===== Roses & pink: cute architectural design ===== */
-body{font-family:"Nunito",system-ui,sans-serif;background-color:var(--bg);
-  background-image:radial-gradient(circle,var(--dot) 1.6px,transparent 1.7px);background-size:26px 26px}
-h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:.01em}
-h3{font-weight:900}
-.eyebrow{font-family:"Caveat",cursive;font-size:1.55rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--teal);margin-bottom:2px}
-.topbar{border-bottom:2px dashed var(--line)}
-.brand-mark{width:42px;height:47px;border-radius:999px 999px 14px 14px;
-  background:linear-gradient(180deg,#e75480,#c2184f);box-shadow:0 6px 14px rgba(194,24,79,.3)}
-.brand small{letter-spacing:.06em}
-.topnav button.active{background:var(--teal-soft);color:var(--teal-dark)}
-.tg-mini{background:linear-gradient(180deg,#e75480,#c2184f);color:#fff;box-shadow:0 6px 14px rgba(194,24,79,.28)}
-.hero{background:var(--hero-bg);color:var(--hero-ink);border:2px solid var(--line);border-radius:36px;
-  padding:56px 28px 36px;box-shadow:var(--shadow)}
-.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:20px;
-  background:repeating-linear-gradient(90deg,#e75480 0 28px,#fff5f8 28px 56px);opacity:.9}
-.hero>*:not(.hero-art){position:relative;z-index:1}
-.hero h1{max-width:12ch}
-.hero p.lead{color:var(--hero-muted)}
-.hero .eyebrow{color:var(--teal)}
-.hero-art{width:235px;right:-52px;top:auto;bottom:-34px;opacity:.4}
-@media(min-width:820px){.hero{padding-right:355px}.hero-art{width:318px;right:30px;top:50%;bottom:auto;transform:translateY(-50%);opacity:1}}
-.chip{background:var(--hero-chip-bg);border:1.5px solid var(--hero-chip-line);color:var(--hero-ink);font-weight:700}
-.btn{box-shadow:0 7px 16px rgba(194,24,79,.22);transition:transform .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn-amber,.btn-teal{background:linear-gradient(180deg,#e75480,#c2184f);color:#fff}
-.btn-ghost{background:var(--hero-ghost-bg);color:var(--hero-ghost-ink);border:1.5px solid var(--hero-ghost-line)}
-.btn-soft{background:var(--teal-soft);color:var(--teal-dark);box-shadow:none}
-.card{border:1.5px solid var(--line);border-radius:24px}
-.continue-card{position:relative;overflow:hidden;border-top:1.5px solid var(--line);padding-top:38px}
-.continue-card::before{content:"";position:absolute;top:0;left:0;right:0;height:16px;
-  background:repeating-linear-gradient(90deg,#f2789f 0 24px,#fff5f8 24px 48px)}
-.lesson-tag{background:var(--amber-soft);border:1.5px dashed var(--accent)}
-.progress-track{background:var(--surface2)}
-.progress-fill{background:linear-gradient(90deg,var(--accent),var(--teal))}
-.flow-step{border:1.5px solid var(--line);border-radius:64px 64px 22px 22px;padding:26px 20px 20px;text-align:center}
-.flow-step::before{width:40px;height:45px;border-radius:999px 999px 12px 12px;margin:0 auto 12px;
-  background:linear-gradient(180deg,#e75480,#c2184f);color:#fff;font-weight:900}
-.flow-step .where{color:var(--teal)}
-.tg-banner{background:var(--teal-soft);border:2px dashed var(--accent);border-radius:28px}
+/* Professional blush: quiet academic surfaces */
 .roadmap{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:820px){.roadmap{grid-template-columns:repeat(4,1fr)}}
-.road-step{text-align:left;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);
-  border-radius:58px 58px 20px 20px;padding:22px 16px 16px;display:grid;gap:5px;align-content:start;
-  box-shadow:var(--shadow);min-height:44px;transition:transform .15s ease,border-color .15s ease}
-.road-step:hover{border-color:var(--accent);transform:translateY(-2px)}
-.road-num{width:34px;height:39px;border-radius:999px 999px 11px 11px;display:grid;place-items:center;
-  background:linear-gradient(180deg,#e75480,#c2184f);color:#fff;font-weight:900}
-.road-step b{font-size:.98rem;line-height:1.3}
-.road-step small{color:var(--muted);font-weight:700}
-.lesson-hero{border:1.5px solid var(--line);border-radius:96px 96px 26px 26px;padding:40px 28px 28px}
-.goal{background:var(--amber-soft);border:1.5px dashed var(--accent);border-radius:18px}
-.steps li{border:1.5px solid var(--line);border-radius:18px}
-.steps b.num{width:32px;height:37px;border-radius:999px 999px 11px 11px;background:var(--teal-soft);color:var(--teal-dark);font-weight:900}
-details{border:1.5px solid var(--line);border-radius:18px}
-.practice-q{background:var(--rose-soft);border:1.5px solid var(--line);border-left:1.5px solid var(--line);border-radius:20px}
-.vs .weak{background:var(--rose-soft);border:1.5px dashed var(--accent);border-radius:18px}
-.vs .better{background:var(--teal-soft);border:1.5px solid var(--accent);border-radius:18px}
-.apply-box{background:var(--surface);border:2px dashed var(--accent);border-radius:20px;padding:18px}
-.check-box{background:var(--teal-soft);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:16px}
-.module{border-radius:64px 64px 22px 22px;padding-top:28px}
-.module-num{width:44px;height:49px;border-radius:999px 999px 13px 13px;background:var(--surface2);color:var(--teal-dark);font-weight:900}
-.module.current{border-color:var(--accent)}
-.module.current .module-num{background:linear-gradient(180deg,#e75480,#c2184f);color:#fff}
-.module .topics span{background:var(--surface2)}
-.spine{height:98px;border-radius:999px 999px 12px 12px;padding:16px 9px 11px;text-align:center;align-items:center}
-.spine .init{font-family:"DM Serif Display",serif}
-.pipeline span{background:linear-gradient(180deg,#e75480,#c2184f);color:#fff;box-shadow:0 5px 12px rgba(194,24,79,.25)}
-.time{background:var(--teal-soft);color:var(--teal-dark)}
-.searchbox{border:1.5px solid var(--line);box-shadow:var(--shadow)}
-.filter-row button{border:1.5px solid var(--line)}
-.filter-row button.active{background:linear-gradient(180deg,#e75480,#c2184f);border-color:#c2184f;color:#fff}
-.lesson-card{border:1.5px solid var(--line);border-radius:72px 72px 22px 22px;padding:30px 20px 20px;
-  transition:transform .15s ease,border-color .15s ease}
-.lesson-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.lesson-card.done{border-color:var(--accent)}
-.lesson-card.next{border:2.5px solid var(--accent)}
-.badge-done{background:var(--teal-soft);color:var(--teal-dark)}
-.badge-next{background:var(--amber-soft);color:var(--teal-dark);border:1px dashed var(--accent)}
-.backbtn{background:var(--teal-soft);color:var(--teal-dark)}
-.prevnext button{border:1.5px solid var(--line);border-radius:18px}
-.no-results{border:1.5px dashed var(--accent);border-radius:24px}
-.bottomnav{border-top:2px dashed var(--line)}
-.bottomnav button{border-radius:16px;margin:6px 3px;min-height:50px}
+.road-step{text-align:left;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  border-radius:16px;padding:18px;display:grid;gap:6px;align-content:start;min-height:44px;
+  transition:border-color .15s ease}
+.road-step:hover{border-color:var(--accent)}
+.road-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal-dark);font-weight:700;font-size:.9rem}
+.road-step b{font-size:.98rem;line-height:1.35}
+.road-step small{color:var(--muted);font-weight:600}
+.apply-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.check-box{background:var(--teal-soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+.vs .weak,.vs .better{border:1px solid var(--line)}
+.bottomnav button{margin:4px 2px;min-height:52px}
 .bottomnav button.active{background:var(--teal-soft);color:var(--teal-dark)}
-footer{border-top:2px dashed var(--line)}
-:focus-visible{outline:3px solid var(--accent)}
-@media (prefers-reduced-motion:reduce){.btn,.road-step,.lesson-card{transition:none}.btn:hover,.road-step:hover,.lesson-card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.road-step{transition:none}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><g fill="#ffd6e4"><circle cx="12" cy="7" r="3.4"/><circle cx="7.6" cy="10.6" r="3.4"/><circle cx="16.4" cy="10.6" r="3.4"/><circle cx="9.2" cy="15" r="3.4"/><circle cx="14.8" cy="15" r="3.4"/></g><circle cx="12" cy="11.4" r="3" fill="#fff"/><path d="M12 14.4c0 2.4-.6 4-1.8 5.4" stroke="#b7d9b0" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M11 17.6c-1.8.2-3-.6-3.6-2.2 1.8-.2 3 .6 3.6 2.2z" fill="#b7d9b0"/></svg></span><span>Research Classroom<small>Project Management · Patience</small></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><g fill="#c48a9b"><circle cx="12" cy="7" r="3.4"/><circle cx="7.6" cy="10.6" r="3.4"/><circle cx="16.4" cy="10.6" r="3.4"/><circle cx="9.2" cy="15" r="3.4"/><circle cx="14.8" cy="15" r="3.4"/></g><circle cx="12" cy="11.4" r="3" fill="#f7eaf0"/><path d="M12 14.4c0 2.4-.6 4-1.8 5.4" stroke="#8aa382" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M11 17.6c-1.8.2-3-.6-3.6-2.2 1.8-.2 3 .6 3.6 2.2z" fill="#8aa382"/></svg></span><span>Research Classroom<small>Project Management · Patience</small></span></div>
     <nav class="topnav" aria-label="Classroom sections">
       <button data-view="home" class="active">Home</button>
       <button data-view="learn">Lessons</button>
@@ -333,21 +254,6 @@ footer{border-top:2px dashed var(--line)}
 <!-- ============ HOME ============ -->
 <section class="view active" id="view-home">
   <div class="hero">
-    <svg class="hero-art" viewBox="0 0 340 390" aria-hidden="true">
-<defs><linearGradient id="roseSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3ee"/><stop offset="1" stop-color="#fff7fa"/></linearGradient></defs>
-<path d="M70 372 V152 A100 100 0 0 1 270 152 V372 Z" fill="#fff7fa" stroke="#e75480" stroke-width="5"/>
-<path d="M88 372 V160 A82 82 0 0 1 252 160 V372 Z" fill="url(#roseSky)"/>
-<circle cx="212" cy="150" r="24" fill="#ffb3c6"/>
-<ellipse cx="118" cy="356" rx="74" ry="42" fill="#cfe3c2"/>
-<ellipse cx="232" cy="362" rx="76" ry="46" fill="#b7d9b0"/>
-<path d="M170 80 V372 M90 238 H250" stroke="#ffffff" stroke-width="7"/>
-<circle cx="86" cy="66" r="17" fill="#e75480" stroke="#e75480" stroke-width="2.5"/><circle cx="114" cy="66" r="17" fill="#fff5f8" stroke="#e75480" stroke-width="2.5"/><circle cx="142" cy="66" r="17" fill="#e75480" stroke="#e75480" stroke-width="2.5"/><circle cx="170" cy="66" r="17" fill="#fff5f8" stroke="#e75480" stroke-width="2.5"/><circle cx="198" cy="66" r="17" fill="#e75480" stroke="#e75480" stroke-width="2.5"/><circle cx="226" cy="66" r="17" fill="#fff5f8" stroke="#e75480" stroke-width="2.5"/><circle cx="254" cy="66" r="17" fill="#e75480" stroke="#e75480" stroke-width="2.5"/>
-<path d="M62 372 C48 300 58 240 44 176" stroke="#7ba873" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M278 372 C292 306 282 252 296 196" stroke="#7ba873" stroke-width="4" fill="none" stroke-linecap="round"/>
-<g fill="#8fbf87"><ellipse cx="52" cy="286" rx="15" ry="8" transform="rotate(-32 52 286)"/><ellipse cx="50" cy="222" rx="15" ry="8" transform="rotate(28 50 222)"/><ellipse cx="290" cy="292" rx="15" ry="8" transform="rotate(32 290 292)"/><ellipse cx="292" cy="238" rx="15" ry="8" transform="rotate(-28 292 238)"/></g>
-<g><circle cx="48" cy="307" r="11" fill="#ff8fab"/><circle cx="36" cy="321" r="11" fill="#ff8fab"/><circle cx="60" cy="321" r="11" fill="#ff8fab"/><circle cx="48" cy="318" r="9" fill="#ffd6e4"/><circle cx="48" cy="318" r="5" fill="#c2184f"/></g><g><circle cx="44" cy="177" r="9" fill="#ff8fab"/><circle cx="33" cy="189" r="9" fill="#ff8fab"/><circle cx="55" cy="189" r="9" fill="#ff8fab"/><circle cx="44" cy="186" r="8" fill="#ffd6e4"/><circle cx="44" cy="186" r="4" fill="#c2184f"/></g><g><circle cx="292" cy="319" r="11" fill="#ff8fab"/><circle cx="280" cy="333" r="11" fill="#ff8fab"/><circle cx="304" cy="333" r="11" fill="#ff8fab"/><circle cx="292" cy="330" r="9" fill="#ffd6e4"/><circle cx="292" cy="330" r="5" fill="#c2184f"/></g><g><circle cx="298" cy="199" r="9" fill="#ff8fab"/><circle cx="288" cy="211" r="9" fill="#ff8fab"/><circle cx="308" cy="211" r="9" fill="#ff8fab"/><circle cx="298" cy="208" r="8" fill="#ffd6e4"/><circle cx="298" cy="208" r="4" fill="#c2184f"/></g><g><circle cx="170" cy="58" r="8" fill="#ff8fab"/><circle cx="161" cy="69" r="8" fill="#ff8fab"/><circle cx="179" cy="69" r="8" fill="#ff8fab"/><circle cx="170" cy="66" r="7" fill="#ffd6e4"/><circle cx="170" cy="66" r="4" fill="#c2184f"/></g>
-<rect x="50" y="362" width="240" height="17" rx="8.5" fill="#c2184f"/>
-</svg>
     <p class="eyebrow">Welcome, Patience</p>
     <h1>Master research,<br>one rigorous step at a time.</h1>
     <p class="lead">A graduate classroom for your master’s in project management. Ten modules and 30 lessons progress from formulating a researchable topic to defending your thesis, grounded in project management scholarship and applied practice that you compose independently.</p>
@@ -462,16 +368,16 @@ footer{border-top:2px dashed var(--line)}
       <svg viewBox="0 0 460 260" role="img" aria-label="Example bar chart showing average delay in weeks for water, road, school and health projects">
         <line x1="55" y1="215" x2="440" y2="215" stroke="var(--line)" stroke-width="2"/>
         <line x1="55" y1="25" x2="55" y2="215" stroke="var(--line)" stroke-width="2"/>
-        <g font-family="Nunito,sans-serif" font-size="13" fill="var(--muted)">
+        <g font-family="Public Sans,sans-serif" font-size="13" fill="var(--muted)">
           <text x="30" y="220">0</text><text x="24" y="160">4</text><text x="24" y="105">8</text><text x="18" y="50">12</text>
           <text x="82" y="238">Water</text><text x="178" y="238">Road</text><text x="268" y="238">School</text><text x="362" y="238">Health</text>
           <text x="8" y="20">Weeks late (average)</text>
         </g>
-        <rect x="78" y="88" width="52" height="127" rx="6" fill="#b03060"/>
-        <rect x="174" y="60" width="52" height="155" rx="6" fill="#c2436f"/>
-        <rect x="270" y="130" width="52" height="85" rx="6" fill="#7a1f3d"/>
-        <rect x="366" y="104" width="52" height="111" rx="6" fill="#f2789f"/>
-        <g font-family="Nunito,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">
+        <rect x="78" y="88" width="52" height="127" rx="6" fill="#7d3350"/>
+        <rect x="174" y="60" width="52" height="155" rx="6" fill="#a35d74"/>
+        <rect x="270" y="130" width="52" height="85" rx="6" fill="#4e2f3d"/>
+        <rect x="366" y="104" width="52" height="111" rx="6" fill="#c48a9b"/>
+        <g font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">
           <text x="94" y="78">9</text><text x="188" y="50">11</text><text x="286" y="120">6</text><text x="382" y="94">8</text>
         </g>
       </svg>
@@ -565,16 +471,16 @@ document.getElementById('modules').innerHTML=modules.map(function(m,i){
  m[2].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div><div><button class="btn btn-soft" data-open-module="'+(i+1)+'">Open Module '+(i+1)+' lessons</button></div></div>'}).join('');
 
 var books=[
- ["K","Start here","Kumar, R.","Research Methodology: A Step by Step Guide for Beginners","A systematic introduction to the research process, sequenced from problem formulation to reporting.","Read first: designing and planning a study.","#b03060"],
- ["S","Start here","Saunders, Lewis & Thornhill","Research Methods for Business Students","The standard methodological reference for business and management research.","Use for: research philosophy, approach, and design.","#7a1f3d"],
- ["C","Core","Creswell & Creswell","Research Design: Qualitative, Quantitative, and Mixed Methods Approaches","Demonstrates how research questions determine qualitative, quantitative, and mixed methods designs.","Use for: design justification and proposal architecture.","#a4133c"],
- ["B","Core","Bryman","Social Research Methods","Comprehensive treatment of research methods, ethics, and qualitative analysis.","Use for: interviews, research ethics, and advanced methodological reading.","#8e3a5b"],
- ["P","Projects","Project Management Institute (PMI)","A Guide to the Project Management Body of Knowledge (PMBOK® Guide)","The authoritative reference for project management terminology and processes: scope, schedule, cost, risk, and stakeholders.","Use for: precise project management terminology in your writing.","#6d2e4a"],
- ["G","Projects","Gray & Larson","Project Management: The Managerial Process","A managerial treatment of project planning and control, illustrated with organisational cases.","Use for: planning, scheduling, and project teams.","#c2436f"],
- ["K","Projects","Kerzner, H.","Project Management: A Systems Approach to Planning, Scheduling, and Controlling","An extensive treatment of how organisations plan, schedule, and control projects.","Use for: monitoring, control, and organisational maturity.","#9d2c54"],
- ["M","Projects","Meredith, Shafer & Mantel","Project Management: A Managerial Approach","Situates project decisions within management theory, supported by case analysis.","Use for: leadership and managerial decision making.","#7c2d4e"],
- ["P","Data","Pallant, J.","SPSS Survival Manual","A procedural guide to SPSS analysis, from data entry and screening to interpretation of output.","Use for: conducting and interpreting SPSS analyses.","#be185d"],
- ["F","Data","Field, A.","Discovering Statistics Using IBM SPSS Statistics","A comprehensive exposition of statistical theory and SPSS application, from foundational to advanced procedures.","Use for: understanding the logic of statistical tests, not merely executing them.","#5c2740"]];
+ ["K","Start here","Kumar, R.","Research Methodology: A Step by Step Guide for Beginners","A systematic introduction to the research process, sequenced from problem formulation to reporting.","Read first: designing and planning a study.","#7d3350"],
+ ["S","Start here","Saunders, Lewis & Thornhill","Research Methods for Business Students","The standard methodological reference for business and management research.","Use for: research philosophy, approach, and design.","#4e2f3d"],
+ ["C","Core","Creswell & Creswell","Research Design: Qualitative, Quantitative, and Mixed Methods Approaches","Demonstrates how research questions determine qualitative, quantitative, and mixed methods designs.","Use for: design justification and proposal architecture.","#8a435e"],
+ ["B","Core","Bryman","Social Research Methods","Comprehensive treatment of research methods, ethics, and qualitative analysis.","Use for: interviews, research ethics, and advanced methodological reading.","#6b4256"],
+ ["P","Projects","Project Management Institute (PMI)","A Guide to the Project Management Body of Knowledge (PMBOK® Guide)","The authoritative reference for project management terminology and processes: scope, schedule, cost, risk, and stakeholders.","Use for: precise project management terminology in your writing.","#5f3547"],
+ ["G","Projects","Gray & Larson","Project Management: The Managerial Process","A managerial treatment of project planning and control, illustrated with organisational cases.","Use for: planning, scheduling, and project teams.","#a35d74"],
+ ["K","Projects","Kerzner, H.","Project Management: A Systems Approach to Planning, Scheduling, and Controlling","An extensive treatment of how organisations plan, schedule, and control projects.","Use for: monitoring, control, and organisational maturity.","#7c465a"],
+ ["M","Projects","Meredith, Shafer & Mantel","Project Management: A Managerial Approach","Situates project decisions within management theory, supported by case analysis.","Use for: leadership and managerial decision making.","#65404f"],
+ ["P","Data","Pallant, J.","SPSS Survival Manual","A procedural guide to SPSS analysis, from data entry and screening to interpretation of output.","Use for: conducting and interpreting SPSS analyses.","#93536b"],
+ ["F","Data","Field, A.","Discovering Statistics Using IBM SPSS Statistics","A comprehensive exposition of statistical theory and SPSS application, from foundational to advanced procedures.","Use for: understanding the logic of statistical tests, not merely executing them.","#46303c"]];
 document.getElementById('books').innerHTML=books.map(function(b,i){
  return '<div class="card book"><div class="spine" style="background:'+b[6]+'"><span class="init">'+b[0]+'</span><span class="stage">'+(i+1)+' · '+b[1]+'</span></div>'+
  '<div><p class="author">'+b[2]+'</p><h3>'+b[3]+'</h3><p>'+b[4]+'</p><p class="focus">'+b[5]+'</p></div></div>'}).join('');
