@@ -177,6 +177,37 @@ details .inside{padding:0 0 14px;color:var(--muted)}
 .bottomnav button svg{width:22px;height:22px}
 .bottomnav button.active{color:var(--teal-dark)}
 @media(min-width:820px){.bottomnav{display:none}body{padding-bottom:40px}}
+.lesson-tools{display:grid;gap:12px;margin:18px 0}
+.searchbox{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;min-height:44px;outline:none}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap}
+.filter-row button{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;border-radius:999px;padding:10px 14px;min-height:44px}
+.filter-row button.active{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.filter-row button.active{color:#0b2420}}
+.module-group{margin-top:26px}
+.module-group-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.module-group-head .count{margin-left:auto;color:var(--muted);font-size:.85rem;font-weight:700}
+.lesson-list{display:grid;gap:10px}
+@media(min-width:720px){.lesson-list{grid-template-columns:repeat(3,1fr)}}
+.lesson-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);color:var(--ink);display:grid;gap:8px;align-content:start;min-height:44px}
+.lesson-card:hover{border-color:var(--teal)}
+.lesson-card .no{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.lesson-card h3{font-size:1.02rem}
+.lesson-card p{color:var(--muted);font-size:.9rem}
+.lesson-card .open{font-weight:800;color:var(--teal-dark);font-size:.9rem}
+.lesson-card.done{border-color:var(--teal)}
+.lesson-card.next{border:2px solid var(--amber)}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.badge-done{background:var(--teal-soft);color:var(--teal-dark)}
+.badge-next{background:var(--amber-soft);color:#8a5a12}
+@media (prefers-color-scheme:dark){.badge-next{color:var(--amber)}}
+.backbtn{border:0;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;border-radius:999px;padding:11px 18px;min-height:44px;margin-bottom:16px}
+.prevnext{display:grid;gap:10px;margin-top:22px}
+@media(min-width:720px){.prevnext{grid-template-columns:1fr 1fr}}
+.prevnext button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font-weight:700;min-height:44px}
+.prevnext button small{display:block;color:var(--muted);font-weight:600;margin-bottom:3px}
+.prevnext button.nextbtn{text-align:right}
+.no-results{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;color:var(--muted)}
 footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -189,7 +220,7 @@ footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color
     <div class="brand"><span class="brand-mark">P</span><span>Research Classroom<small>Project Management · Patience</small></span></div>
     <nav class="topnav" aria-label="Classroom sections">
       <button data-view="home" class="active">Home</button>
-      <button data-view="learn">Lesson 1</button>
+      <button data-view="learn">Lessons</button>
       <button data-view="path">Path</button>
       <button data-view="library">Books</button>
       <button data-view="data">Data Lab</button>
@@ -207,10 +238,11 @@ footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color
     <svg class="hero-art" viewBox="0 0 300 300" aria-hidden="true"><circle cx="230" cy="70" r="120" fill="none" stroke="#e9a13b" stroke-width="2"/><circle cx="230" cy="70" r="84" fill="none" stroke="#7fc9bb" stroke-width="2"/><circle cx="230" cy="70" r="48" fill="none" stroke="#ffffff" stroke-width="2"/><circle cx="230" cy="70" r="10" fill="#e9a13b"/></svg>
     <p class="eyebrow" style="color:var(--amber)">Welcome, Patience</p>
     <h1>Learn research,<br>one clear step at a time.</h1>
-    <p class="lead">A friendly classroom for your master’s in project management. Short lessons, real project examples, and practice you type yourself.</p>
-    <div class="chips"><span class="chip">Beginner friendly</span><span class="chip">Simple English</span><span class="chip">Project examples</span><span class="chip">Data analysis included</span></div>
+    <p class="lead">A friendly classroom for your master’s in project management. Ten modules and 30 lessons, real project examples, and practice you type yourself.</p>
+    <div class="chips"><span class="chip">10 modules · 30 lessons</span><span class="chip">Simple English</span><span class="chip">Project examples</span><span class="chip">Data analysis included</span></div>
     <div class="hero-actions">
-      <button class="btn btn-amber" data-goto="learn">Continue Lesson 1 →</button>
+      <button class="btn btn-amber" data-open-lesson="2">Continue with Lesson 2 →</button>
+      <button class="btn btn-ghost" data-goto="learn">Browse all lessons</button>
       <a class="btn btn-ghost" href="https://t.me/Obssession_bot" target="_blank" rel="noopener">Open Telegram classroom</a>
     </div>
   </div>
@@ -218,13 +250,13 @@ footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color
   <div class="section">
     <div class="card continue-card">
       <div>
-        <span class="lesson-tag">You are here · Module 1</span>
-        <h2>Lesson 1: What is research?</h2>
-        <p class="muted" style="margin-top:6px">Research means finding answers with evidence, not opinion. Learn how a project problem becomes a good research question.</p>
-        <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
-        <p class="progress-note">Starting point — every expert began with Lesson 1.</p>
+        <span class="lesson-tag">You are here · Module 1 · Lesson 2 of 30</span>
+        <h2>Lesson 2: Making your research question specific</h2>
+        <p class="muted" style="margin-top:6px">Lesson 1 is complete. Now learn how naming who, where, and what outcome makes a question researchable.</p>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:7%"></div></div>
+        <p class="progress-note">1 of 30 lessons complete. All lessons below are open to read, in order.</p>
       </div>
-      <button class="btn btn-teal" data-goto="learn">Read the lesson</button>
+      <button class="btn btn-teal" data-open-lesson="2">Read Lesson 2</button>
     </div>
   </div>
 
@@ -249,134 +281,36 @@ footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color
   <div class="section">
     <div class="section-head"><div><p class="eyebrow">Explore</p><h2>Your classroom</h2></div></div>
     <div class="grid grid-3">
-      <div class="card"><h3>Learning path</h3><p class="muted small" style="margin:6px 0 12px">Ten modules, from first question to finished dissertation.</p><button class="btn btn-soft" data-goto="path">See the path</button></div>
+      <div class="card"><h3>Learning path</h3><p class="muted small" style="margin:6px 0 12px">Ten modules and 30 lessons, from first question to finished dissertation.</p><button class="btn btn-soft" data-goto="path">See the path</button></div>
       <div class="card"><h3>Book library</h3><p class="muted small" style="margin:6px 0 12px">Trusted academic books, in the right reading order.</p><button class="btn btn-soft" data-goto="library">Browse books</button></div>
       <div class="card"><h3>Data Lab</h3><p class="muted small" style="margin:6px 0 12px">Friendly tutorials for statistics, tests, and figures.</p><button class="btn btn-soft" data-goto="data">Open Data Lab</button></div>
     </div>
   </div>
 </section>
 
-<!-- ============ LESSON 1 ============ -->
+<!-- ============ LESSONS ============ -->
 <section class="view" id="view-learn">
-  <div class="lesson-hero">
-    <span class="lesson-tag">Module 1 · Research foundations</span>
-    <h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Lesson 1: What is research?</h1>
-    <p class="muted" style="margin-top:8px;max-width:42rem">Take your time. Read each part, think of one project you know, then do the practice at the end.</p>
-    <div class="goal"><strong>Your goal today:</strong> explain research in your own words, and turn a project problem into a clear research question.</div>
-  </div>
-
-  <div class="lesson-block">
-    <h3>1 · The meaning, in simple words</h3>
-    <p>Research is a careful way of finding answers. Instead of guessing or only giving an opinion, you collect <b>evidence</b> — facts from people, documents, or numbers — and you use that evidence to answer a question.</p>
-    <p>Think of a project manager whose road project finished three months late. Guessing says: “The workers were lazy.” Research asks: “What really caused the delay?” Then it checks records, talks to the team, and studies the timeline. The answer comes from evidence, so it can be trusted.</p>
-  </div>
-
-  <div class="lesson-block">
-    <h3>2 · Research is not opinion</h3>
-    <table>
-      <tr><th style="width:50%">Opinion</th><th>Research</th></tr>
-      <tr><td>“Good leadership makes projects succeed.”</td><td>“How does leadership style affect project completion time?”</td></tr>
-      <tr><td>Based on feeling or experience alone</td><td>Based on evidence you collect and check</td></tr>
-      <tr><td>Cannot be tested</td><td>Can be tested with data</td></tr>
-      <tr><td>One person’s view</td><td>A method other people can follow and repeat</td></tr>
-    </table>
-    <p style="margin-top:10px" class="muted">Your experience is valuable — it gives you ideas. Research is how you test those ideas fairly.</p>
-  </div>
-
-  <div class="lesson-block">
-    <h3>3 · Why it matters for project management</h3>
-    <ul class="clean">
-      <li><b>Better decisions:</b> evidence shows which problems are biggest, so money and time go to the right place.</li>
-      <li><b>Fewer surprises:</b> studying past projects reveals risks before they repeat.</li>
-      <li><b>Stronger reports:</b> managers and donors trust findings that come from data.</li>
-      <li><b>Your dissertation:</b> your master’s research must follow these same steps, from question to conclusion.</li>
-    </ul>
-  </div>
-
-  <div class="lesson-block">
-    <h3>4 · The research journey, step by step</h3>
-    <ol class="steps">
-      <li><b class="num">1</b><div><b>Notice a problem.</b> Something in a project is not working well.</div></li>
-      <li><b class="num">2</b><div><b>Ask a clear question.</b> One question, focused, that data can answer.</div></li>
-      <li><b class="num">3</b><div><b>Read what others found.</b> Books and studies show what is already known.</div></li>
-      <li><b class="num">4</b><div><b>Collect evidence.</b> Questionnaires, interviews, documents, or numbers.</div></li>
-      <li><b class="num">5</b><div><b>Analyse.</b> Look for patterns: what is common, what is different, what is connected?</div></li>
-      <li><b class="num">6</b><div><b>Answer and recommend.</b> Say what you found, and what should change.</div></li>
-    </ol>
-    <p class="muted">You are at steps 1 and 2 now. Later modules teach each step slowly.</p>
-  </div>
-
-  <div class="lesson-block">
-    <h3>5 · Weak question, better question</h3>
-    <div class="vs">
-      <div class="weak"><h4>Weak</h4><p>“Why are projects bad?”</p><p class="small muted" style="margin-top:6px">Too wide. “Bad” is not measurable. Which projects? Where?</p></div>
-      <div class="better"><h4>Better</h4><p>“What factors cause delays in community water projects in Rwanda?”</p><p class="small muted" style="margin-top:6px">Clear topic, clear place, and data can answer it.</p></div>
+  <div id="lesson-catalogue">
+    <div class="lesson-hero">
+      <span class="lesson-tag">10 modules · 30 lessons</span>
+      <h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Your lessons, all in one place</h1>
+      <p class="muted" style="margin-top:8px;max-width:42rem">Every module has three lessons. Read them in order, one at a time, and type each practice on Telegram in your own words before you move on. Lesson 1 is complete — Lesson 2 is next.</p>
+      <div class="goal"><strong>How to use a lesson:</strong> read the meaning, study the project example, follow the steps, then do the practice at the end.</div>
     </div>
-    <p style="margin-top:12px">A good question names <b>what</b> you study, <b>who or where</b> you study, and can be answered with <b>evidence</b>.</p>
+    <div class="lesson-tools">
+      <label class="searchbox"><span aria-hidden="true">⌕</span><input id="lesson-search" type="search" placeholder="Search lessons, for example: questionnaire, sampling, charts…" aria-label="Search lessons"></label>
+      <div class="filter-row" id="module-filters" role="group" aria-label="Filter by module"></div>
+    </div>
+    <div id="lesson-list"></div>
   </div>
-
-  <div class="lesson-block">
-    <h3>6 · Common mistakes — avoid these</h3>
-    <ul class="clean">
-      <li>Choosing a topic that is too big, like “project management in Africa.”</li>
-      <li>Writing a statement instead of a question.</li>
-      <li>Deciding the answer before collecting evidence.</li>
-      <li>Copying words from a book instead of writing your own understanding.</li>
-    </ul>
-  </div>
-
-  <div class="lesson-block">
-    <h3>7 · Remember this</h3>
-    <div class="card" style="background:var(--surface2);box-shadow:none">
-      <p><b>Research = a clear question + honest evidence + a careful answer.</b></p>
-      <p class="muted" style="margin-top:6px">Opinion starts the idea. Evidence proves it.</p>
-    </div>
-  </div>
-
-  <div class="lesson-block">
-    <h3>8 · Practice — type your answers on Telegram</h3>
-    <p class="muted">Think first, then write in your own words. Open the guidance only after you try.</p>
-
-    <div class="practice-q">
-      <p><b>Q1.</b> In your own words, what is research? Write 2–3 sentences.</p>
-      <details><summary>Check guidance</summary><div class="inside">A strong answer mentions: finding answers, using evidence (not only opinion), and following careful steps. Example idea: “Research is a careful way of answering a question using evidence from people or data.” Now write yours differently.</div></details>
-    </div>
-    <div class="practice-q">
-      <p><b>Q2.</b> Turn this statement into a research question: “Poor communication causes project delays.”</p>
-      <details><summary>Check guidance</summary><div class="inside">Start with “How…”, “What…” or “To what extent…”. Name the projects or people. Example idea: “How does team communication affect delays in construction projects?” Yours can be different — that is good.</div></details>
-    </div>
-    <div class="practice-q">
-      <p><b>Q3.</b> Name one project management problem you have seen or heard about. Who does it affect, and how?</p>
-      <details><summary>Check guidance</summary><div class="inside">Be specific: the problem, the people affected (team, community, client), and the effect (late finish, higher cost, poor quality). One real example is enough.</div></details>
-    </div>
-    <div class="practice-q">
-      <p><b>Q4.</b> Explain: why can a timeline that is too short cause problems in a project?</p>
-      <details><summary>Check guidance</summary><div class="inside">Think about rushed work, mistakes, tired teams, skipped quality checks, and late materials. Connect the short timeline to at least two effects.</div></details>
-    </div>
-
-    <div class="tg-banner" style="margin-top:20px">
-      <div><h3 style="font-size:1.15rem">Ready? Send Q1–Q4 on Telegram</h3>
-      <p>Type them yourself, one message or four — both are fine. Feedback will come back to you on Telegram.</p></div>
-      <a class="btn btn-teal" href="https://t.me/Obssession_bot" target="_blank" rel="noopener">Send answers ↗</a>
-    </div>
-  </div>
-
-  <div class="lesson-block">
-    <h3>Sources for this lesson</h3>
-    <ul class="clean sources">
-      <li>Creswell, J. W. &amp; Creswell, J. D. — <i>Research Design: Qualitative, Quantitative, and Mixed Methods Approaches</i>.</li>
-      <li>Saunders, M., Lewis, P. &amp; Thornhill, A. — <i>Research Methods for Business Students</i>.</li>
-      <li>Project Management Institute — <i>A Guide to the Project Management Body of Knowledge (PMBOK® Guide)</i>.</li>
-    </ul>
-    <p class="small muted">Lesson notes are original summaries written for you. Always read and cite the original books in your own academic work.</p>
-  </div>
+  <div id="lesson-reader" hidden></div>
 </section>
 
 <!-- ============ PATH ============ -->
 <section class="view" id="view-path">
   <p class="eyebrow">Learning path</p>
   <h2>From first question to dissertation</h2>
-  <p class="muted" style="margin:8px 0 20px;max-width:40rem">Ten modules, in order. Finish one, then move to the next. Your teacher guides the pace on Telegram.</p>
+  <p class="muted" style="margin:8px 0 20px;max-width:40rem">Ten modules, 30 lessons, in order. Every lesson is open to read here; send each practice on Telegram before moving to the next. Your teacher guides the pace.</p>
   <div class="grid grid-2" id="modules"></div>
 </section>
 
@@ -478,7 +412,7 @@ footer{margin-top:44px;padding:22px 0 8px;border-top:1px solid var(--line);color
 <nav class="bottomnav" aria-label="Classroom sections">
   <div class="bottomnav-in">
     <button data-view="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-    <button data-view="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/></svg>Lesson</button>
+    <button data-view="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/></svg>Lessons</button>
     <button data-view="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8"/></svg>Path</button>
     <button data-view="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4v18H5zM11 3h4v18h-4zM17.5 4l3.5 1-4.5 17-3.5-1z"/></svg>Books</button>
     <button data-view="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Data</button>
@@ -500,8 +434,8 @@ var modules=[
  ["Project research in practice","Apply it all to real projects: time, cost, quality, risk, people.",["Delays","Stakeholders","Risk","Project success"],""]];
 document.getElementById('modules').innerHTML=modules.map(function(m,i){
  return '<div class="card module'+(m[3]==='now'?' current':'')+'"><div class="module-top"><span class="module-num">'+(i+1)+'</span><h3>'+m[0]+'</h3>'+
- '<span class="status'+(m[3]==='now'?' now':'')+'">'+(m[3]==='now'?'● You are here':'Coming')+'</span></div><p>'+m[1]+'</p><div class="topics">'+
- m[2].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>'}).join('');
+ '<span class="status'+(m[3]==='now'?' now':'')+'">'+(m[3]==='now'?'● You are here':'3 lessons')+'</span></div><p>'+m[1]+'</p><div class="topics">'+
+ m[2].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div><div><button class="btn btn-soft" data-open-module="'+(i+1)+'">Open Module '+(i+1)+' lessons</button></div></div>'}).join('');
 
 var books=[
  ["K","Start here","Kumar, R.","Research Methodology: A Step-by-Step Guide for Beginners","The friendliest first book. Plain language, small steps, made for beginners.","Read first: planning a study, step by step.","#0e6e63"],
@@ -532,7 +466,504 @@ document.getElementById('tutorials').innerHTML=tuts.map(function(t,i){
  return '<div class="card tut"><span class="lesson-tag">Tutorial '+(i+1)+'</span><h3>'+t[0]+'</h3><p class="q">“'+t[1]+'”</p><p>'+t[2]+'</p>'+
  '<div class="meta"><span>'+t[3]+'</span><span>Figure: '+t[4]+'</span></div></div>'}).join('');
 
+var lessons=[
+[1,"What is research?","Finding answers with evidence, not opinion alone.",
+"Explain research in your own words, and turn a project problem into a clear research question.",
+"Research is a careful way of finding answers. Instead of guessing or only giving an opinion, you collect evidence — facts from people, documents, or numbers — and use that evidence to answer a question. Your experience is valuable because it gives you ideas; research is how you test those ideas fairly, with a method other people can follow and repeat.",
+"A road project finishes three months late. Guessing says: ‘The workers were lazy.’ Research asks: ‘What really caused the delay?’ Then it checks records, talks to the team, and studies the timeline. The answer comes from evidence, so managers can trust it and act on it.",
+["Notice a problem: something in a project is not working well.","Ask a clear question that data can answer.","Read what others have already found.","Collect evidence, analyse it, then answer and recommend."],
+"‘Why are projects bad?’ — too wide, and ‘bad’ cannot be measured.",
+"‘What factors cause delays in community water projects in Rwanda?’ — clear topic, clear place, answerable with evidence.",
+["Choosing a topic that is too big, like ‘project management in Africa’.","Writing a statement instead of a question.","Deciding the answer before collecting evidence.","Copying words from a book instead of writing your own understanding."],
+"Research = a clear question + honest evidence + a careful answer. Opinion starts the idea; evidence proves it.",
+[["In your own words, what is research? Write 2–3 sentences.","Mention finding answers, using evidence rather than opinion alone, and following careful steps. Write it differently from the lesson."],
+["Turn this statement into a research question: ‘Poor communication causes project delays.’","Start with How, What, or To what extent, and name the projects or people you would study."],
+["Name one project management problem you have seen or heard about. Who does it affect, and how?","Be specific: the problem, the people affected, and the effect, such as late finish, higher cost, or poor quality."],
+["Why can a timeline that is too short cause problems in a project?","Connect the short timeline to at least two effects, such as rushed work, mistakes, tired teams, or skipped quality checks."]],
+"Creswell & Creswell, Research Design; Saunders, Lewis & Thornhill, Research Methods for Business Students; PMI, PMBOK® Guide."],
+
+[1,"Making your research question specific","Who, where, and what outcome — the three details that make a question researchable.",
+"Rewrite a wide question into a specific one by naming who you study, where, and the outcome you measure.",
+"A specific question tells the reader exactly what evidence to collect. It names the people or projects (who), the place or type of project (where), and the result you care about (the outcome, such as finishing on time, cost, or quality). Without these details, almost any data could fit, so the study has no clear direction.",
+"‘How does communication affect projects?’ could mean any team, anywhere, and any result. Adding details — project managers, road construction in Kigali, finishing on time — tells you whom to ask, which projects to examine, and what to measure. The narrower question is easier to research and easier to answer well.",
+["Start with your wide question and underline the vague words.","Add who: the exact group, such as project managers or site engineers.","Add where: the place and project type, such as road projects in Kigali.","Add the outcome: on time, within budget, quality, or satisfaction."],
+"‘How does communication affect project success?’",
+"‘How does communication among project managers affect timely completion of road construction projects in Kigali?’",
+["Adding a place but forgetting the outcome, so ‘success’ stays vague.","Making the question so narrow that almost no projects fit it.","Asking two questions in one sentence.","Using words you cannot measure, like ‘good’ or ‘proper’, without defining them."],
+"Who + where + outcome turns an idea into a question you can actually research.",
+[["Rewrite this question to make it specific: ‘How does leadership affect projects?’ Add who, where, and an outcome.","Check your sentence names a group of people, a place or project type, and a measurable result."],
+["Take the communication question from Lesson 1 and add who, where, and the meaning of finishing on time.","Say which people, which projects and place, and how you would know a project finished on time."],
+["Explain in 3–4 sentences why a specific question is easier to research than a wide one.","Think about choosing participants, writing questionnaire items, and knowing when you have answered the question."]],
+"Kumar, Research Methodology; Creswell & Creswell, Research Design; Saunders, Lewis & Thornhill, Research Methods for Business Students."],
+
+[1,"Objectives, variables and key terms","The building blocks under your question: what you will do, and what you will measure.",
+"Write research objectives that match your question, and identify simple variables and key terms.",
+"Objectives are the small steps that answer your main question; each objective usually begins with a verb such as identify, examine, or assess. A variable is anything that can change or differ, such as communication frequency or delay in weeks. Key terms are the important words in your title that you must define, so every reader understands them the same way.",
+"For a study of communication and timely completion, objectives might be: to identify communication methods used by project managers; to examine how often teams communicate; and to assess the relationship between communication and completion time. Communication is one variable, completion time is another, and ‘timely completion’ is a key term to define.",
+["Break your question into 3–4 objectives, each starting with an action verb.","Name what might influence the outcome, and what the outcome is.","List the key terms in your title and write a short definition for each.","Check alignment: every objective should help answer the main question."],
+"Objective: ‘To study communication.’ — no action you can check, and no outcome.",
+"Objective: ‘To assess how communication frequency among project managers relates to timely completion of road projects in Kigali.’",
+["Objectives that do not match the research question.","Too many objectives, so the study becomes unmanageable.","Defining key terms by copying a dictionary without linking them to your study.","Confusing a variable with a fixed fact, such as the project location."],
+"Question, objectives, and variables must point in the same direction.",
+[["Write two objectives for a study on communication and timely project completion.","Start each with a verb such as identify, examine, or assess, and keep who and where in the sentence."],
+["In that study, which is the influencing variable and which is the outcome variable? Explain briefly.","Ask: what might cause a change, and what result would change?"],
+["Define ‘timely completion’ in your own words, as you would use it in a study.","Say what counts as on time, and compared with what plan or date."]],
+"Saunders, Lewis & Thornhill, Research Methods for Business Students; Kumar, Research Methodology; Bryman, Social Research Methods."],
+
+[2,"Finding a project management topic","Where good topics come from: real problems, your experience, and gaps in what is known.",
+"Generate topic ideas from real project problems and judge which ones can become research.",
+"A good topic usually starts with a real problem: delays, cost overruns, poor quality, stakeholder conflict, weak monitoring, or projects that finish but do not satisfy users. Your own work experience and things you have observed are rich sources. A topic becomes research when there is a question about it that evidence can answer, and when you can reach the people or documents you need.",
+"Suppose community water projects in your district often break down within a year. Possible topics include maintenance funding, community training, spare parts supply, and handover practices. Each is a different study; your interest, access to participants, and time will help you choose one.",
+["List project problems you have seen, heard about, or read about.","Turn each problem into a possible question.","Check access: can you reach participants or records?","Check interest: will this topic hold your attention for months?"],
+"Topic: ‘Project management in Rwanda.’ — a whole field, not a study.",
+"Topic: ‘Factors affecting timely completion of road construction projects in Kigali.’",
+["Choosing a topic only because it sounds impressive.","Choosing a topic where you cannot reach any participants or data.","Copying a classmate’s topic without your own angle.","Ignoring your supervisor’s guidance and your programme requirements."],
+"Start from a real problem you can reach, then shape it into a question.",
+[["List three project problems you know about, one sentence each.","Real problems only: delays, costs, quality, communication, stakeholders, or maintenance."],
+["Turn your favourite problem into a possible research topic title.","Include who or what projects, and where, if you can."],
+["For that topic, who could you collect evidence from, and how would you reach them?","Name realistic people or documents, not ‘everyone’."]],
+"Kumar, Research Methodology; Gray & Larson, Project Management: The Managerial Process; PMI, PMBOK® Guide."],
+
+[2,"Narrowing a topic that is too wide","Shrinking a big idea until it fits your time, access, and data.",
+"Use place, people, project type, and time period to narrow a wide topic into a doable study.",
+"Master’s research is small by design: one clear question, answered well, beats a huge topic answered badly. You narrow by fixing the place (one city or district), the people (one role, such as project managers), the project type (roads, water, schools), and the time period (projects completed in the last five years). Each choice removes work you do not have to do.",
+"‘Project delays in Africa’ would need data from a continent. Narrowing step by step — delays, in road projects, in Kigali, managed by construction firms, completed since 2020 — produces a study one student can finish. Nothing important is lost; the focus simply becomes honest.",
+["Write your wide topic at the top of a page.","Add one limit at a time: place, people, project type, time.","After each limit, ask: can I collect this data myself?","Stop when the study fits your time and access."],
+"‘Challenges facing project managers.’",
+"‘Challenges facing project managers in completing donor-funded health projects in Rwanda on schedule.’",
+["Narrowing so much that only one or two projects remain.","Keeping two topics joined by ‘and’, which doubles the work.","Narrowing the title but not the actual data collection.","Choosing limits that exclude the very people who hold the answers."],
+"Narrow is not weak. Narrow is finishable, and finishable is strong.",
+[["Narrow this topic in three steps, showing each step: ‘Project failure.’","Add project type, then place, then people or time period."],
+["Your narrowed topic: could you collect the data in one month? Explain what you would collect.","Be honest about travel, permission, and people’s time."],
+["Write one sentence on what your narrowed study will not cover.","Naming limits protects you from examiner questions later."]],
+"Saunders, Lewis & Thornhill, Research Methods for Business Students; Kumar, Research Methodology; Creswell & Creswell, Research Design."],
+
+[2,"Writing a problem statement","Showing the problem, its effects, and why your study is needed.",
+"Write a short problem statement that moves from the general situation to your specific gap.",
+"A problem statement explains what is wrong, who is affected, what happens if nothing changes, and what is not yet known. It usually moves from wide to narrow: the general importance of projects, the specific problem in your context, evidence that the problem is real, and finally the gap your study will fill. It ends by leading naturally into your research question.",
+"Roads matter for trade and access. Yet several road projects in Kigali finish months late, raising costs and disrupting transport. Reports mention communication problems, but little evidence shows how project managers’ communication relates to timely completion. That gap is the reason for the study.",
+["Open with why the area matters, in one or two sentences.","Describe the specific problem and who it affects.","Give a sign the problem is real: a report, a figure, or observed cases.","End with what is unknown and what your study will examine."],
+"‘Communication is very important in projects and many people have problems with it.’",
+"‘Despite planned schedules, road projects in Kigali frequently finish late, increasing costs; how managers’ communication relates to timely completion remains unclear.’",
+["Writing opinions with no sign of evidence.","Describing a problem in another country with no link to your context.","Jumping straight to solutions before studying the problem.","Making the problem so big that no single study could address it."],
+"A problem statement earns the reader’s agreement that your question matters.",
+[["Write a 4-sentence problem statement for a project problem you know.","Follow the steps: importance, specific problem, sign it is real, what is unknown."],
+["Underline the sentence that shows the gap — what is not yet known.","If there is no gap sentence, rewrite until there is one."],
+["End with the research question your problem statement leads to.","The question should feel like the natural next sentence."]],
+"Creswell & Creswell, Research Design; Kumar, Research Methodology; Meredith, Shafer & Mantel, Project Management: A Managerial Approach."],
+
+[3,"Finding trustworthy sources","Books, journal articles, and reports you can rely on — and how to search for them.",
+"Search for academic sources using keywords, and judge whether a source is trustworthy.",
+"Academic sources are written by experts, checked by other experts, and show their evidence. Textbooks explain established knowledge; journal articles report new studies; reports from bodies such as PMI or the World Bank give professional evidence. Random websites and social media may give ideas, but they rarely belong in a dissertation reference list.",
+"To study communication and project delays, search with keyword combinations such as ‘project communication’ AND ‘project delay’, then add ‘construction’ or ‘Rwanda’. Google Scholar, your university library, and journal databases are good starting points. Note the author, year, and title of everything useful.",
+["Break your question into keywords: communication, delay, construction, Rwanda.","Combine keywords and search Google Scholar and your library.","Prefer books and peer-reviewed journal articles over general websites.","Record full details of each source as you find it."],
+"Source: an unnamed blog post saying ‘communication is key to success’.",
+"Source: a peer-reviewed journal article reporting a study of communication and delays in construction projects.",
+["Using only the first search result.","Citing websites with no author or date.","Collecting sources that are interesting but unrelated to your question.","Forgetting to record details, then being unable to reference the source."],
+"Trustworthy sources show who wrote them, when, and on what evidence.",
+[["Write three keyword combinations for searching your topic.","Combine your key terms in different ways, as shown in the lesson."],
+["Find one book and one journal article on your topic; write author, year, and title for each.","Use Google Scholar or your library, and record the details exactly."],
+["Explain in two sentences why a journal article is usually more trustworthy than a blog post.","Think about expert checking and evidence."]],
+"Saunders, Lewis & Thornhill, Research Methods for Business Students; Bryman, Social Research Methods; Kumar, Research Methodology."],
+
+[3,"Reading and note-taking without copying","Understanding sources deeply enough to write in your own words.",
+"Read actively, take notes in your own words, and keep a record you can cite later.",
+"Good reading has a purpose: you are looking for what each source says about your question. Read the abstract, headings, and conclusion first to decide if a source deserves close reading. Take notes as short points in your own words, with the page or section noted. If you copy a sentence exactly, mark it clearly as a quotation with its page number — and use quotations rarely.",
+"A study finds that weekly progress meetings were linked to fewer delays. Your note might read: ‘Regular meetings helped teams spot problems early (Author, year).’ That is your sentence carrying their finding, ready to use and cite in your literature review.",
+["Skim first: abstract, headings, conclusion.","Read closely only the parts that speak to your question.","Write notes in your own words, with author, year, and page.","Mark any exact quotation clearly, and keep quotations few."],
+"Note copied word for word from a book, with no author or page recorded.",
+"Note in your own words: ‘Frequent team communication was associated with earlier problem detection (Author, year, p. 45).’",
+["Highlighting everything, which means understanding nothing in particular.","Copying sentences and changing one or two words — that is still copying.","Taking notes without recording where they came from.","Reading many sources but writing no notes, then remembering little."],
+"If you can explain it without looking at the page, you have understood it.",
+[["Choose one source on your topic. Write three notes from it, in your own words, with author and year.","Short points are fine; your words are essential."],
+["Write one sentence explaining the main finding or idea of that source, without looking at it.","This tests understanding, not memory of wording."],
+["Note one thing the source did not cover that your study could examine.","Gaps like this justify your research."]],
+"Bryman, Social Research Methods; Saunders, Lewis & Thornhill, Research Methods for Business Students; Kumar, Research Methodology."],
+
+[3,"Summarising and citing literature","Building a literature review by themes, with honest citations.",
+"Organise literature by themes, compare authors, and cite every borrowed idea.",
+"A literature review is not a list of summaries, one author after another. It is organised by themes — for example communication methods, causes of delay, and project success — and inside each theme you compare what authors agree and disagree on. Every idea that comes from a source carries a citation, and every citation appears in your reference list.",
+"Under the theme ‘communication and delays’, you might write that some studies link frequent meetings to fewer delays, while others warn that too many meetings waste time. That comparison shows thinking. Your own study then enters the conversation: which pattern appears in road projects in Kigali?",
+["Group your notes into 3–4 themes linked to your objectives.","Within each theme, compare authors: agreement, disagreement, gaps.","Cite every borrowed idea with author and year.","End the review by stating the gap your study fills."],
+"‘Author A said communication is important. Author B said communication is important. Author C said communication is important.’",
+"‘Studies generally link regular communication to fewer delays, although some warn that excessive meetings reduce productive time; evidence from Rwandan road projects is limited.’",
+["Listing authors one by one with no comparison.","Using ideas without citations.","Citing sources you have not actually read.","Ending without a gap that leads to your study."],
+"A literature review is a conversation between authors — and you join it.",
+[["Name three themes for a literature review on communication and project completion.","Themes should connect to your objectives."],
+["Write two sentences comparing what two authors or sources say about one theme, with citations.","Show agreement or disagreement, not just two summaries."],
+["Write one sentence stating a gap in the literature your study could fill.","Place, people, or project type often reveal the gap."]],
+"Creswell & Creswell, Research Design; Bryman, Social Research Methods; Saunders, Lewis & Thornhill, Research Methods for Business Students."],
+
+[4,"Qualitative, quantitative and mixed methods","Three families of research: words, numbers, or both together.",
+"Distinguish qualitative, quantitative, and mixed methods, and say which fits a given question.",
+"Quantitative research measures with numbers: questionnaires with scales, counts, and statistical tests. Qualitative research explores meaning with words: interviews, focus groups, and observation. Mixed methods combine both, for example a questionnaire followed by interviews that explain the numbers. The question decides: ‘how much’ and ‘how strongly related’ point to numbers; ‘how’ and ‘why’ in people’s own words point to qualitative work.",
+"‘How strongly is communication frequency related to delay weeks?’ needs numbers from many projects. ‘How do project managers experience communication breakdowns?’ needs interviews. A mixed study could survey managers first, then interview a few to explain surprising results.",
+["Read the question and ask: numbers, words, or both?","Check what data you can realistically collect.","Consider your skills and time; mixed methods take longer.","Justify the choice in one paragraph linked to your question."],
+"Choosing interviews because they seem easier, for a question about how strongly two variables relate.",
+"Choosing a questionnaire with scales because the question asks about strength of relationship across many projects.",
+["Choosing a method before writing the question.","Claiming mixed methods but only collecting one kind of data.","Using numbers with too few participants to mean anything.","Treating qualitative findings as if they represent a whole population."],
+"The question chooses the method — never the other way round.",
+[["Classify each question as qualitative or quantitative, with a reason: (a) How many weeks late were projects on average? (b) How do managers describe communication problems?","Look at whether the answer is a number or people’s meanings."],
+["Write one quantitative and one qualitative question about project delays.","Use ‘how much/how strongly’ for one and ‘how/why’ for the other."],
+["Which approach fits your own topic idea best, and why? Write 3 sentences.","Link your answer to your question and the data you can reach."]],
+"Creswell & Creswell, Research Design; Bryman, Social Research Methods; Saunders, Lewis & Thornhill, Research Methods for Business Students."]
+,[4,"Case study, survey and descriptive designs","Common designs in project management research, and when each one fits.",
+"Compare case study and survey designs and match a design to a research question.",
+"A survey collects standardised answers from many people, usually by questionnaire, and suits questions about patterns across a group. A case study examines one project, organisation, or programme in depth, using several sources such as interviews and documents. Descriptive designs simply portray a situation as it is — how often, how much, what types — before anyone tries to explain causes.",
+"To learn how communication relates to completion across many road firms, a survey of project managers fits. To understand deeply why one flagship road project slipped by a year, a case study of that project fits. Both are respectable; they answer different questions.",
+["Decide whether you need breadth (many cases) or depth (one case).","List the data sources each design would require.","Check access: surveys need many respondents; case studies need deep permission.","Write one sentence naming and justifying your design."],
+"‘This study is a case study’ — with no case named and no reason given.",
+"‘A survey design was used to examine patterns across project managers in road construction firms in Kigali.’",
+["Calling every study a case study because it has a location.","Surveying 12 people and claiming results for a whole sector.","Studying one project but writing conclusions about all projects.","Mixing design names without understanding them."],
+"Breadth or depth: choose the design your question actually needs.",
+[["A researcher interviews staff and reads documents about one delayed hospital project. Which design is this, and why?","Count the cases and the data sources."],
+["Write one question suited to a survey and one suited to a case study, both about projects.","Breadth for one, depth for the other."],
+["For your topic idea, which design fits better? Justify in 3 sentences.","Mention your question, participants, and access."]],
+"Yin’s case study approach as summarised in Bryman, Social Research Methods; Saunders, Lewis & Thornhill, Research Methods for Business Students; Creswell & Creswell, Research Design."],
+
+[4,"Matching design to question","Alignment: question, objectives, design, data, and analysis in one line.",
+"Check that every part of a study points at the same question, and fix misalignments.",
+"Examiners look for alignment. The question asks something; objectives break it into steps; the design fits the question; the data collected can answer the objectives; the analysis matches the data. When one part points elsewhere — objectives about cost, questionnaire about satisfaction — the study falls apart, however hard the student worked.",
+"Question: how communication relates to timely completion. Objectives: identify methods, examine frequency, assess the relationship. Design: survey. Data: questionnaire items on methods, frequency, and completion against schedule. Analysis: percentages, means, and a correlation. Every part serves the question.",
+["Write question, objectives, design, data, and analysis in a column.","Draw a line from each objective to the data that answers it.","Remove or rewrite anything with no line.","Repeat the check after every change to the question."],
+"Objective about project cost, but the questionnaire never asks about cost.",
+"Each objective has matching questionnaire items and a planned analysis before data collection begins.",
+["Writing the questionnaire before finalising objectives.","Collecting interesting data that answers no objective.","Planning analysis after seeing the data, with no prior logic.","Changing the question late without updating everything else."],
+"If a part of the study does not serve the question, it does not belong.",
+[["Take a question and two objectives from your earlier practice. List the data needed for each objective.","Be concrete: which items or interview questions?"],
+["Spot the misalignment: objective ‘assess effects on project cost’; questionnaire asks only about team morale. What is wrong and how would you fix it?","Name the missing data or the wrong objective."],
+["Write your alignment in five short lines: question, objectives, design, data, analysis.","Keep each line to one sentence."]],
+"Creswell & Creswell, Research Design; Saunders, Lewis & Thornhill, Research Methods for Business Students; Kumar, Research Methodology."],
+
+[5,"Questionnaires that people can answer","Clear questions, sensible scales, and a pilot test before you launch.",
+"Write clear questionnaire items and choose answer scales that match your objectives.",
+"A good questionnaire item asks one thing, in simple words, with answers that fit the question. Closed items offer choices or scales, such as ‘never, sometimes, often, always’, and are easy to analyse. Open items invite written answers and give depth but take longer to process. Every item should trace back to an objective; if it does not, remove it. Always pilot the questionnaire on a few people first to catch confusing wording.",
+"Instead of ‘Is communication good in your project?’, ask ‘How often does your project team hold progress meetings?’ with choices from ‘never’ to ‘weekly or more’, and ‘How often do you receive updates from site engineers?’ Specific items produce analysable answers.",
+["Start from objectives; draft items under each one.","One idea per item, simple words, no double questions.","Choose scales that match the item: frequency, agreement, or amount.","Pilot on 3–5 people, fix confusion, then launch."],
+"‘Do you agree communication and leadership are good and improve success?’ — three ideas, leading wording.",
+"‘How often does your team hold progress meetings?’ with a clear frequency scale.",
+["Leading questions that push respondents toward one answer.","Scales with overlapping or missing options.","Very long questionnaires that people abandon halfway.","Asking for names when anonymity was promised."],
+"Clear items in, clear answers out. Confusing items cannot be rescued later.",
+[["Rewrite this item properly: ‘Is communication good and effective in your project?’","Split ideas, use specific behaviour, add a scale."],
+["Write three questionnaire items for one of your objectives, with answer choices.","Each item should clearly serve that objective."],
+["Explain why you would pilot your questionnaire before the main study.","Think about wording, timing, and missing answer options."]],
+"Saunders, Lewis & Thornhill, Research Methods for Business Students; Bryman, Social Research Methods; Kumar, Research Methodology."],
+
+[5,"Interviews and focus groups","Asking people well: guides, listening, and recording honestly.",
+"Prepare an interview guide and conduct a respectful, well-recorded interview.",
+"Interviews explore experiences and reasons in people’s own words. A semi-structured guide lists topics and open questions but allows follow-up: ‘Tell me more about that delay.’ Focus groups discuss a topic together and reveal shared views, though quieter voices can be lost. In both, the researcher listens more than they talk, records with permission, and writes notes soon after.",
+"Interviewing a project manager about a late project, you might ask: ‘Walk me through what happened when the materials were delayed.’ The story reveals communication paths, decisions, and pressures that no questionnaire scale could capture.",
+["Build a guide from your objectives: topics, then open questions.","Ask permission to record; explain confidentiality.","Ask one question at a time and allow silence.","Write up notes and key quotations the same day."],
+"‘Communication was the main problem, wasn’t it?’ — leading the witness.",
+"‘What were the main challenges in completing this project on time?’ — open and neutral.",
+["Talking more than the participant.","Asking closed yes/no questions in a qualitative interview.","Recording without permission.","Only interviewing people who agree with your expectations."],
+"Good interviewing is disciplined listening.",
+[["Write three open interview questions about project delays.","Start with How, What, or Tell me about…"],
+["Rewrite this leading question neutrally: ‘Poor communication caused the delay, right?’","Remove the suggested answer."],
+["List what you would tell a participant before starting an interview.","Purpose, time, recording, confidentiality, and the right to stop."]],
+"Bryman, Social Research Methods; Creswell & Creswell, Research Design; Saunders, Lewis & Thornhill, Research Methods for Business Students."],
+
+[5,"Documents, observation and secondary data","Evidence beyond asking: records, watching work, and data others collected.",
+"Use project documents, observation, and secondary data critically and ethically.",
+"Projects leave paper trails: schedules, progress reports, budgets, minutes, and completion certificates. Documents show what was planned and recorded, though they can be incomplete or optimistic. Observation watches work as it happens, such as how a site meeting actually runs. Secondary data — statistics collected by others — saves time but must fit your question and be checked for quality.",
+"To verify timely completion, compare the planned completion date in the contract with the actual date on the completion certificate. That documentary evidence strengthens questionnaire answers, where managers might remember dates kindly.",
+["List documents that could answer each objective.","Check who produced each document, when, and why.","Observe with a simple checklist linked to your question.","Judge secondary data for fit, date, and trustworthiness before use."],
+"Treating a glossy project brochure as proof the project succeeded.",
+"Comparing planned and actual completion dates from contract and certificate, and noting any missing records.",
+["Using documents without permission where permission is required.","Assuming records are complete because they look official.","Observing people without informing them, where consent is needed.","Using old secondary data as if it described today."],
+"Documents and observation let you check what people say against what was recorded and done.",
+[["Name three project documents that could evidence delays, and what each would show.","Think plans, reports, and certificates."],
+["What could make a progress report unreliable? Give two reasons.","Consider who writes it and what pressures they face."],
+["Design a short observation checklist for a project progress meeting.","Items might include who speaks, decisions made, and actions assigned."]],
+"Bryman, Social Research Methods; Saunders, Lewis & Thornhill, Research Methods for Business Students; PMI, PMBOK® Guide."],
+
+[6,"Population, sample and sampling methods","Who your study is about, who actually takes part, and how you choose them.",
+"Define a population and sample, and choose a sampling method you can justify.",
+"The population is everyone your study is about, such as all project managers in road construction firms in Kigali. The sample is those who actually take part. Probability sampling gives everyone a known chance of selection, such as random sampling from a list. Non-probability sampling chooses by convenience or purpose, common in student research, but limits how far results can be generalised — which you must state honestly.",
+"If 120 project managers work in Kigali road firms and you survey 60 chosen randomly from a staff list, you can speak about the group with some confidence. If you survey 15 managers you happen to know, your findings describe those 15 and suggest ideas, but cannot claim to represent all 120.",
+["Define the population precisely: role, sector, place.","Find or build a list of population members if possible.","Choose random sampling if you have a list; otherwise justify your method.","State the limits of your sample in your write-up."],
+"‘The population was Rwanda.’ — far wider than any student study.",
+"‘The population comprised project managers in road construction firms operating in Kigali.’",
+["Confusing population with sample.","Claiming random sampling when participants were chosen by convenience.","Sampling people who cannot answer the question.","Hiding a small or biased sample instead of discussing it."],
+"Honest sampling, honestly described, beats impressive claims you cannot support.",
+[["Define the population for a study of communication among project managers in Kigali road firms.","Role, sector, and place must all appear."],
+["Explain the difference between random and convenience sampling in your own words.","Mention chance of selection and generalising."],
+["Which sampling method could you realistically use for your topic, and what limit would you declare?","Access and lists decide this; honesty matters."]],
+"Saunders, Lewis & Thornhill, Research Methods for Business Students; Bryman, Social Research Methods; Kumar, Research Methodology."],
+
+[6,"Sample size and response rate","How many participants are enough, and what to do when some do not reply.",
+"Justify a sample size and calculate and report a response rate.",
+"Sample size balances accuracy, time, and access. Larger samples describe a population more precisely, but a well-chosen smaller sample, honestly discussed, is acceptable for many master’s studies. What matters is justification: population size, similar past studies, and practical limits. The response rate — completed questionnaires divided by those distributed — shows how much of your intended sample actually answered.",
+"If you distribute 80 questionnaires and 62 usable ones return, the response rate is 62 divided by 80, which is 77.5 percent. Report that figure, and consider whether non-respondents might differ from respondents, for example the busiest managers on the most delayed projects.",
+["State your population size and target sample with reasons.","Distribute more questionnaires than your minimum target.","Track distributed, returned, and usable numbers.","Calculate and report the response rate; discuss non-response."],
+"‘The sample size was 30 because that is what I got.’ — no justification.",
+"‘From a population of 120 project managers, 80 were sampled; 62 usable questionnaires were returned, a response rate of 77.5%.’",
+["Reporting only the number analysed, hiding how many were approached.","Counting incomplete questionnaires as usable without checking.","Ignoring the possibility that non-respondents differ systematically.","Promising a huge sample you cannot realistically reach."],
+"Justify the number, report the response, discuss the gap.",
+[["Calculate the response rate: 90 questionnaires distributed, 63 usable returns.","Divide usable returns by distributed, then multiply by 100."],
+["Give two reasons a low response rate weakens a study.","Think about who is missing and representativeness."],
+["Write one sentence justifying a sample size for your topic idea.","Use population, access, and time as reasons."]],
+"Saunders, Lewis & Thornhill, Research Methods for Business Students; Kumar, Research Methodology; Bryman, Social Research Methods."],
+
+[6,"Ethics: consent, confidentiality and honesty","Protecting participants and telling the truth about your research.",
+"Apply informed consent, confidentiality, and honest reporting in a student study.",
+"Research ethics protect people and the credibility of findings. Informed consent means participants know the purpose, what taking part involves, and that they may withdraw. Confidentiality means identities are protected in notes, data files, and the final report. Honesty means reporting what you found, including results you did not hope for, and never inventing or altering data.",
+"Before interviewing site engineers about delays, explain the study, confirm they agree to take part and to recording, and assure them their names and company will not appear in the report. If findings criticise management communication, report them fairly and without identifying individuals.",
+["Prepare a short information and consent explanation.","Store data safely; use codes instead of names.","Report findings honestly, including inconvenient ones.","Follow your university’s ethics approval process where required."],
+"Promising anonymity, then naming the company in the dissertation.",
+"Reporting that ‘one participant from a medium-sized firm’ described a problem, with no identifying details.",
+["Pressuring colleagues or juniors to participate.","Sharing raw responses with participants’ managers.","Inventing data to reach a target sample.","Copying another student’s work or using AI to write your research."],
+"Ethics is not paperwork; it is how participants are treated and truth is handled.",
+[["Write a 4-sentence consent explanation for a questionnaire study.","Purpose, voluntariness, confidentiality, and withdrawal."],
+["A manager asks to see what her staff wrote in your survey. What do you do, and why?","Recall the confidentiality promise."],
+["Why is inventing data a serious offence even if the results ‘look right’?","Think about trust, decisions based on findings, and academic integrity."]],
+"Bryman, Social Research Methods; Saunders, Lewis & Thornhill, Research Methods for Business Students; Kumar, Research Methodology."],
+
+[7,"Cleaning and coding data","Preparing raw answers so analysis is possible and trustworthy.",
+"Code questionnaire answers into numbers and clean a dataset before analysing it.",
+"Before analysis, answers become data. Coding assigns numbers to categories, such as never = 1, sometimes = 2, often = 3, always = 4, recorded in a codebook so meanings are never lost. Cleaning checks for missing answers, impossible values, and typing errors. A few minutes of cleaning prevents hours of confusion and wrong results.",
+"In a spreadsheet of 62 questionnaires, one cell shows meeting frequency as 44 instead of 4 — an impossible value on a 1–4 scale. Cleaning catches it; you check the original questionnaire and correct or mark it missing. Analysis then proceeds on trustworthy numbers.",
+["Create a codebook: every variable, its codes, and meanings.","Enter data carefully, one row per participant.","Check ranges and missing values for every variable.","Fix errors from originals; never guess an answer."],
+"Analysing first and discovering errors in front of your supervisor.",
+"Running frequency checks on every variable and resolving impossible values before any analysis.",
+["Coding without a codebook, then forgetting what numbers mean.","Deleting inconvenient responses without a stated reason.","Typing data twice in different files that later disagree.","Treating missing answers as zero."],
+"Clean data first; every later result depends on it.",
+[["Code this item: ‘How often do you receive progress updates? Never / Monthly / Weekly / Daily.’ Assign numbers and write the codebook line.","Keep the order logical, low to high."],
+["In a 1–5 scale column you find values 3, 5, 9, 2, blank. What do you do about the 9 and the blank?","Check the original; missing stays missing, not zero."],
+["Why keep the original questionnaires after entering data?","Errors and questions during analysis send you back to them."]],
+"Pallant, SPSS Survival Manual; Field, Discovering Statistics Using IBM SPSS Statistics; Saunders, Lewis & Thornhill, Research Methods for Business Students."],
+
+[7,"Describing data: mean, median, percentages and spread","Summarising numbers so a reader grasps the pattern quickly.",
+"Calculate and interpret mean, median, percentages, and standard deviation in plain words.",
+"Descriptive statistics summarise. Percentages show shares, such as 68 percent of managers holding weekly meetings. The mean is the average; the median is the middle value and resists extreme cases. Standard deviation shows spread: small means values cluster near the mean, large means they vary widely. Always pair a mean with its spread, or the average can mislead.",
+"Projects finished on average 8.5 weeks late, with a standard deviation of 4.2 weeks. That tells a reader both the typical delay and that delays varied considerably — some projects were nearly on time, others far behind. The mean alone would hide that variety.",
+["Choose summaries that fit the data type: percentages for categories, mean or median for amounts.","Report spread alongside every mean.","Interpret in words: what does this say about projects?","Check extreme values before trusting a mean."],
+"‘The mean delay was 8.5 weeks.’ — with no spread and no interpretation.",
+"‘Projects were late by 8.5 weeks on average (SD = 4.2), indicating considerable variation between projects.’",
+["Averaging category codes that have no numeric meaning.","Reporting percentages without the number of respondents.","Copying software output with no interpretation sentences.","Hiding extreme values that pull the mean."],
+"A summary number plus its spread plus a sentence of meaning: that is description.",
+[["Delays in weeks: 2, 4, 6, 8, 10. Calculate the mean and median.","Add and divide for the mean; find the middle value for the median."],
+["Two groups both average 8 weeks late; one has SD 1, the other SD 6. Explain the difference in plain words.","Think consistency versus variety."],
+["Write one interpretation sentence for: ‘68% of 62 managers held weekly progress meetings.’","Say what it suggests about practice."]],
+"Field, Discovering Statistics Using IBM SPSS Statistics; Pallant, SPSS Survival Manual; Bryman, Social Research Methods."]
+,[7,"Tables that tell the story","Presenting results in tables a reader can understand at a glance.",
+"Build a clear results table with title, labels, numbers, and a sentence of interpretation.",
+"A good table has a numbered title, clear row and column labels, consistent decimal places, and totals where helpful. It presents only what the text discusses, and the text interprets the table rather than repeating every number. If a table needs a paragraph to explain its layout, redesign the table.",
+"A table titled ‘Frequency of progress meetings (n = 62)’ lists never, monthly, weekly, and daily with counts and percentages. The text then highlights the story: most managers met weekly, but nearly a fifth met only monthly or never — a possible communication gap worth discussing.",
+["Give every table a number and a descriptive title.","Label rows, columns, and units; state n.","Keep formatting consistent; align numbers neatly.","Write interpretation that highlights patterns, not every cell."],
+"A table pasted from software with variable codes like Q7_2 and no title.",
+"‘Table 4.2: Frequency of progress meetings among project managers (n = 62)’ with labelled categories, counts, and percentages.",
+["Tables with no title or unclear labels.","Percentages that do not sum sensibly, left unexplained.","Repeating the whole table in the text word for word.","Including tables the discussion never mentions."],
+"A table shows; the text explains. Both jobs matter.",
+[["Sketch a small table for meeting frequency: categories, counts, percentages, title, and n. Invent practice numbers and label them as practice.","Totals should match your n."],
+["Write two interpretation sentences for your practice table.","Highlight the main pattern and one notable detail."],
+["List three faults in a table with no title, coded labels, and no n.","Think about what a reader cannot know."]],
+"Pallant, SPSS Survival Manual; Saunders, Lewis & Thornhill, Research Methods for Business Students; Field, Discovering Statistics Using IBM SPSS Statistics."],
+
+[8,"Choosing the right chart","Bar charts, histograms, pie charts and scatter plots — each with its job.",
+"Select a chart type that matches the data and label it honestly.",
+"Bar charts compare categories, such as average delay by project type. Histograms show the distribution of a measured variable, such as delay weeks across projects. Pie charts show shares of a whole and work only with few categories. Scatter plots show relationships between two measured variables. Every chart needs a title, axis labels with units, and an honest scale starting at zero for bars.",
+"Average delay by project type — water 9 weeks, road 11, school 6, health 8 — belongs in a bar chart, where heights compare instantly. The same numbers in a pie chart would wrongly suggest shares of a whole. Chart choice is a thinking decision, not decoration.",
+["Ask what the data are: categories, distribution, shares, or relationship.","Pick the matching chart type.","Add title, axis labels, units, and data source note.","Write one sentence saying what the chart shows."],
+"A pie chart of average delays that do not form parts of a whole.",
+"A bar chart of average delay weeks by project type, axes labelled, starting at zero.",
+["Truncated bar axes that exaggerate differences.","3D effects and decoration that distort values.","Charts with no title or unlabelled axes.","Too many pie slices to read."],
+"The right chart makes the pattern visible before the reader reads a word.",
+[["Choose chart types for: (a) average delay by project type; (b) distribution of delay weeks; (c) share of projects by sector; (d) budget size against delay. Justify each briefly.","Match data type to chart job."],
+["What is wrong with a bar chart whose axis starts at 5 weeks instead of 0?","Think about how heights mislead the eye."],
+["Write a title and axis labels for a bar chart comparing delays across four project types.","Include units."]],
+"Field, Discovering Statistics Using IBM SPSS Statistics; Pallant, SPSS Survival Manual; Bryman, Social Research Methods."],
+
+[8,"Comparing groups: t-tests and ANOVA in plain language","Judging whether group differences are likely real or just chance.",
+"Explain what t-tests and ANOVA compare, and interpret a p-value carefully.",
+"When two groups differ on average — urban projects 6 weeks late, rural 10 — is the difference real or could chance explain it? An independent t-test compares two group means. ANOVA extends the idea to three or more groups. The p-value summarises the evidence: below 0.05 is conventionally treated as statistically significant, meaning such a difference would be unlikely if no real difference existed. Significance is not the same as importance; a tiny difference can be significant in a huge sample.",
+"Comparing delay weeks for projects with weekly meetings versus monthly meetings, a t-test might give p = 0.02. You would report group means, the test result, and interpret: projects with weekly meetings finished closer to schedule, and the difference is unlikely to be mere chance — while remembering other factors may also play a role.",
+["State the groups and the outcome being compared.","Report each group’s mean and size before the test.","Run the test in SPSS and record the p-value.","Interpret with care: significance, size of difference, and limits."],
+"‘p = 0.02 proves meetings cause projects to finish on time.’",
+"‘Projects with weekly meetings were late by fewer weeks on average, and the difference was statistically significant (p = 0.02); causality cannot be claimed from this design alone.’",
+["Claiming proof or causation from a significance test.","Reporting p-values with no group means.","Running many tests and reporting only significant ones.","Treating p = 0.06 as ‘almost significant’ proof."],
+"A test judges chance; your judgement must still weigh size, design, and context.",
+[["Explain in your own words what a p-value below 0.05 suggests.","Use the idea of ‘unlikely if no real difference existed’."],
+["Which test compares average delays across water, road, school, and health projects: t-test or ANOVA? Why?","Count the groups."],
+["Write an interpretation sentence for: weekly-meeting projects averaged 5 weeks late, monthly-meeting projects 9 weeks, p = 0.02.","Include means, significance, and a caution about causation."]],
+"Field, Discovering Statistics Using IBM SPSS Statistics; Pallant, SPSS Survival Manual; Bryman, Social Research Methods."],
+
+[8,"Relationships: correlation, chi-square and regression","When variables move together, connect as categories, or predict an outcome.",
+"Distinguish correlation, chi-square, and simple regression, and interpret each cautiously.",
+"Correlation measures how two measured variables move together, from −1 to +1: for example, meeting frequency and delay weeks might correlate at −0.45, meaning more frequent meetings accompany shorter delays. Chi-square tests association between categories, such as training received (yes/no) and project success (yes/no). Simple regression goes a step further, estimating how much the outcome changes as a predictor changes. None of these alone proves causation.",
+"If communication frequency predicts delay weeks in a regression, you might report that each step up in meeting frequency was associated with about 1.8 fewer weeks of delay. That is an association within your data and design — valuable evidence, honestly framed, alongside discussion of other influences such as funding delays or weather.",
+["Match the test to data types: measured–measured, category–category, predictor–outcome.","Plot first: scatter plot for correlation and regression.","Report strength and direction, not only significance.","Discuss other possible explanations for any relationship."],
+"‘Correlation of −0.45 proves meetings prevent delays.’",
+"‘Meeting frequency and delay weeks were moderately negatively correlated (r = −0.45): more frequent meetings accompanied shorter delays.’",
+["Reading correlation as causation.","Using chi-square on measured variables without categorising thoughtfully.","Reporting regression predictions far beyond the data range.","Ignoring a scatter plot that shows the relationship is not straight-line."],
+"Relationships invite explanation; they do not finish it.",
+[["Interpret r = −0.45 between meeting frequency and delay weeks in one plain sentence.","Direction and strength both matter."],
+["Choose a test: (a) training yes/no against success yes/no; (b) budget size against delay weeks. Justify each.","Category–category versus measured–measured."],
+["Give two alternative explanations for a link between meetings and shorter delays.","Think about well-funded or well-managed projects generally."]],
+"Field, Discovering Statistics Using IBM SPSS Statistics; Pallant, SPSS Survival Manual; Saunders, Lewis & Thornhill, Research Methods for Business Students."],
+
+[9,"Writing a research proposal","The plan that convinces a supervisor your study is clear, doable, and ethical.",
+"Assemble a proposal whose parts align: problem, question, literature, methods, ethics, timeline.",
+"A proposal is a promise with a plan. It typically contains an introduction and problem statement, research question and objectives, a short literature review, methodology (design, population, sampling, instruments, analysis), ethical considerations, a timeline, and references. Supervisors judge alignment and feasibility: can this student, with this access and time, answer this question?",
+"A strong proposal on communication and timely completion moves cleanly from late road projects in Kigali, to a specific question, to what literature suggests, to a survey of project managers with planned analysis, to consent and confidentiality, ending with a month-by-month timeline that fits the academic calendar.",
+["Draft in order: problem, question, objectives, literature, methods, ethics, timeline.","Check alignment across every section.","Be specific about access, numbers, and instruments.","Include references for every cited source."],
+"‘Methodology: data will be collected and analysed.’ — no design, sample, or tools named.",
+"‘A survey of project managers in Kigali road firms (target n = 80) using a piloted questionnaire; analysis will use descriptive statistics and correlation.’",
+["Objectives that vanish from the methodology.","Timelines that ignore approvals and participant availability.","Literature that does not lead to the question.","No ethics section, or ethics copied without thought."],
+"A proposal succeeds when a reader can picture the whole study and believe it.",
+[["List the sections of a research proposal in order.","Use the lesson structure."],
+["Write a 3-sentence methodology summary for your topic idea.","Design, participants, instrument, analysis."],
+["Draft a simple timeline with four stages and realistic durations.","Include approval, collection, analysis, and writing."]],
+"Creswell & Creswell, Research Design; Kumar, Research Methodology; Saunders, Lewis & Thornhill, Research Methods for Business Students."],
+
+[9,"Presenting findings and discussion","Showing what you found, then explaining what it means against the literature.",
+"Separate findings from discussion, and discuss results in dialogue with earlier studies.",
+"Findings present results organised by objective, with tables and figures interpreted in text. Discussion explains meaning: how results compare with literature, why patterns may have occurred, and what they imply for practice. Keeping the two apart — or clearly signposted — prevents the common muddle where numbers and opinions mix without evidence.",
+"Finding: projects with weekly meetings averaged fewer delay weeks, a significant difference. Discussion: this agrees with studies linking regular communication to early problem detection, though funding release timing, unmeasured here, may also contribute; managers should therefore protect meeting routines while also tracking payment schedules.",
+["Organise findings by objective, in the same order throughout.","Interpret every table and figure in words.","In discussion, compare with literature: agree, differ, extend.","Offer explanations and practical implications, grounded in results."],
+"‘Table 4.3 shows results.’ — with no interpretation following.",
+"‘Table 4.3 shows weekly-meeting projects averaged 5 weeks late against 9 for monthly-meeting projects, suggesting meeting rhythm is associated with schedule performance.’",
+["Introducing new data in the discussion that never appeared in findings.","Discussing without referring back to literature.","Overclaiming causation from a descriptive design.","Burying the answer to the main question."],
+"Findings answer ‘what’; discussion answers ‘so what’.",
+[["Write one finding sentence and one discussion sentence from this result: 68% of managers met weekly; weekly-meeting projects were late by fewer weeks.","Keep numbers in the first, meaning in the second."],
+["Why should discussion refer back to literature? Answer in 3 sentences.","Think agreement, disagreement, and contribution."],
+["Rewrite this overclaim honestly: ‘This study proves communication determines project success.’","Soften to association and scope."]],
+"Bryman, Social Research Methods; Creswell & Creswell, Research Design; Saunders, Lewis & Thornhill, Research Methods for Business Students."],
+
+[9,"Conclusions, recommendations and limitations","Ending honestly: what was learned, what should change, and what the study could not do.",
+"Write conclusions tied to objectives, practical recommendations, and honest limitations.",
+"Conclusions answer the research question directly, objective by objective, without new data. Recommendations follow from findings and name who should do what: project managers, firms, clients, or policymakers. Limitations state the study’s boundaries — sample, place, design, response rate — and how they affect interpretation. Honest limitations strengthen, rather than weaken, a dissertation.",
+"Conclusion: communication frequency was associated with timely completion among Kigali road project managers surveyed. Recommendation: firms should institutionalise weekly progress meetings with recorded actions. Limitation: a cross-sectional survey in one city cannot prove causation or represent all Rwandan projects; future research could follow projects over time.",
+["Conclude objective by objective, then answer the main question.","Tie every recommendation to a finding and an actor.","State limitations and their effect on interpretation.","Suggest one or two future research directions."],
+"Recommendation: ‘Stakeholders should improve communication.’ — no actor, no action, no link to findings.",
+"‘Construction firms should require weekly progress meetings with written action logs, reflecting the association found between meeting frequency and timely completion.’",
+["Conclusions that repeat the whole dissertation.","Recommendations with no basis in findings.","Hiding limitations for fear of looking weak.","Claiming findings apply everywhere from a local sample."],
+"End with clarity about what you know, what should change, and what remains unknown.",
+[["Write one conclusion sentence answering: how does communication relate to timely completion in your practice scenario?","Direct answer, no new numbers needed."],
+["Write one recommendation with an actor, an action, and its link to a finding.","Who does what, and why."],
+["State two limitations of a survey of 62 managers in one city.","Think representativeness and causation."]],
+"Kumar, Research Methodology; Saunders, Lewis & Thornhill, Research Methods for Business Students; Bryman, Social Research Methods."],
+
+[10,"Studying delays, cost and quality","The classic project outcomes — and how to measure them without fooling yourself.",
+"Define and measure delay, cost overrun, and quality so studies of them are credible.",
+"Time, cost, and quality form the traditional iron triangle of project success, though modern views add stakeholder satisfaction and benefits. Measuring them needs baselines: planned versus actual completion dates for delay, budgeted versus actual cost for overrun, and defined standards or defect counts for quality. Without baselines, ‘late’ and ‘expensive’ are opinions.",
+"A road project planned for 12 months that took 15 was delayed by 3 months, or 25 percent beyond schedule. Reporting both the absolute delay and the percentage lets readers compare projects of different sizes fairly — a small project 3 months late is in deeper trouble than a five-year programme 3 months late.",
+["Define each outcome with its baseline before collecting data.","Record planned and actual values from documents where possible.","Report absolute and percentage differences.","Consider satisfaction and benefits alongside the triangle."],
+"‘Most projects were very late and costly.’ — no baselines, no numbers.",
+"‘Projects exceeded planned duration by 8.5 weeks on average, equivalent to 18% beyond schedule.’",
+["Measuring delay from memory instead of records.","Comparing delays across projects of very different sizes without percentages.","Treating finishing on time as success even if users reject the result.","Ignoring quality while celebrating speed."],
+"Baselines turn complaints about projects into measurable outcomes.",
+[["A project planned for 10 months took 13. Calculate delay in months and as a percentage.","Difference divided by planned duration."],
+["How would you measure quality in a school construction project? Give two indicators.","Standards, inspections, or defects."],
+["Why is on-time completion alone an incomplete measure of project success?","Think users, benefits, and quality."]],
+"PMI, PMBOK® Guide; Kerzner, Project Management: A Systems Approach; Gray & Larson, Project Management: The Managerial Process."],
+
+[10,"Stakeholders, communication and project success","People decide whether projects succeed — studying that human side rigorously.",
+"Map project stakeholders and study communication and success from their perspectives.",
+"Stakeholders are everyone affected by or able to affect a project: clients, managers, teams, communities, funders, and regulators. Their interests differ, so success looks different from each seat. Research on stakeholders maps who matters, how communication flows between them, and how engagement relates to outcomes. Clear definitions keep such studies from dissolving into generalities about ‘people’.",
+"In a community water project, the funder may judge success by money spent properly, the contractor by payment on time, and residents by reliable clean water. A study asking only the contractor would miss the point. Sampling across stakeholder groups, or clearly scoping to one group, is a design decision to justify.",
+["List stakeholders and what success means to each.","Decide whose perspective your study takes, and why.","Define communication behaviours you can observe or ask about.","Link engagement to outcomes with appropriate caution."],
+"‘Stakeholders were satisfied.’ — which stakeholders, measured how?",
+"‘Residents rated water reliability highly, while the contractor reported payment delays; success differed by stakeholder group.’",
+["Treating stakeholders as one uniform group.","Asking leading satisfaction questions.","Studying communication without defining its forms or frequency.","Ignoring powerful stakeholders who can stop a project."],
+"Name whose success you are studying, or the answer means little.",
+[["List four stakeholders in a road project and what success means to each.","Different seats, different measures."],
+["Write one questionnaire item measuring stakeholder communication quality, with a scale.","Specific behaviour beats vague judgement."],
+["Why might a project finish on time yet be judged a failure by its community?","Think benefits, quality, and involvement."]],
+"PMI, PMBOK® Guide; Meredith, Shafer & Mantel, Project Management: A Managerial Approach; Gray & Larson, Project Management: The Managerial Process."],
+
+[10,"From classroom to your dissertation","Bringing every module together into one confident, honest piece of research.",
+"Plan the full dissertation journey and prepare to defend your choices.",
+"Your dissertation is these ten modules in sequence: a specific question from a real problem, literature organised by themes, an aligned design, ethical data collection, careful cleaning and analysis, honest writing, and conclusions that respect limitations. Examiners reward alignment, transparency, and your own voice. Keep records of decisions as you go; your future self, writing methodology months later, will thank you.",
+"Imagine defending your study: why this question, why a survey, why these participants, why this analysis, what would you do differently? If each answer traces back to your question and your records, you are ready. The defence tests understanding, not perfection.",
+["Keep a research diary of decisions, dates, and reasons.","Re-check alignment before submission: question to conclusions.","Proofread for citations matching the reference list.","Prepare short answers to likely examiner questions."],
+"Writing methodology from memory months after data collection, guessing details.",
+"Recording sampling, response rate, and analysis decisions in a diary as they happen.",
+["Leaving referencing until the final night.","Submitting without checking that every objective is answered.","Memorising text instead of understanding choices.","Using AI or another person to write the dissertation — your degree must be your work."],
+"One question, answered honestly with evidence you collected and understand: that is the dissertation.",
+[["Write your dissertation journey as six stages, one line each, from topic to defence.","Use the modules as your map."],
+["Prepare answers to two examiner questions: why this design, and what is your main limitation?","Short, honest, linked to your question."],
+["What will you record in a research diary from now on? List four things.","Decisions and reasons matter most."]],
+"Saunders, Lewis & Thornhill, Research Methods for Business Students; Kumar, Research Methodology; Creswell & Creswell, Research Design."]
+];
+
+
+var moduleShort=["Foundations","Topic","Literature","Design","Data collection","Sampling & ethics","Analysis basics","Statistics","Writing up","In practice"];
+var activeModule=0, lessonQuery="";
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function lessonBadge(n){return n===1?'<span class="badge badge-done">Complete</span>':(n===2?'<span class="badge badge-next">Next for you</span>':'')}
+function renderFilters(){
+ var html='<button data-filter="0" class="'+(activeModule===0?'active':'')+'">All 30 lessons</button>';
+ for(var i=1;i<=10;i++){html+='<button data-filter="'+i+'" class="'+(activeModule===i?'active':'')+'">'+i+' · '+moduleShort[i-1]+'</button>'}
+ document.getElementById('module-filters').innerHTML=html;
+}
+function renderLessonList(){
+ renderFilters();
+ var q=lessonQuery.trim().toLowerCase(), html="", shown=0;
+ for(var m=1;m<=10;m++){
+  if(activeModule!==0&&activeModule!==m)continue;
+  var cards="";
+  lessons.forEach(function(L,idx){
+   if(L[0]!==m)return;
+   var n=idx+1;
+   var hay=(L[1]+" "+L[2]+" "+modules[m-1][0]).toLowerCase();
+   if(q&&hay.indexOf(q)===-1)return;
+   shown++;
+   cards+='<button class="lesson-card'+(n===1?' done':(n===2?' next':''))+'" data-lesson="'+n+'"><span class="no">Lesson '+n+' of 30 '+lessonBadge(n)+'</span><h3>'+esc(L[1])+'</h3><p>'+esc(L[2])+'</p><span class="open">Read lesson →</span></button>';
+  });
+  if(cards){html+='<div class="module-group"><div class="module-group-head"><span class="module-num">'+m+'</span><h3>Module '+m+': '+esc(modules[m-1][0])+'</h3><span class="count">3 lessons</span></div><div class="lesson-list">'+cards+'</div></div>'}
+ }
+ document.getElementById('lesson-list').innerHTML=html||'<div class="no-results">No lesson matches that search. Try a word like <b>questionnaire</b>, <b>sampling</b>, or <b>charts</b>, or clear the search to see all 30 lessons.</div>';
+}
+function showCatalogue(){
+ document.getElementById('lesson-reader').hidden=true;
+ document.getElementById('lesson-catalogue').hidden=false;
+ renderLessonList();
+}
+function openLesson(n){
+ var L=lessons[n-1]; if(!L)return;
+ var steps=L[6].map(function(st,i){return '<li><b class="num">'+(i+1)+'</b><div>'+esc(st)+'</div></li>'}).join('');
+ var mistakes=L[9].map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+ var practice=L[11].map(function(pr,i){
+  return '<div class="practice-q"><p><b>Q'+(i+1)+'.</b> '+esc(pr[0])+'</p><details><summary>Check guidance</summary><div class="inside">'+esc(pr[1])+'</div></details></div>'}).join('');
+ var prev=n>1?'<button data-lesson="'+(n-1)+'"><small>← Previous lesson</small>Lesson '+(n-1)+': '+esc(lessons[n-2][1])+'</button>':'<span></span>';
+ var next=n<30?'<button class="nextbtn" data-lesson="'+(n+1)+'"><small>Next lesson →</small>Lesson '+(n+1)+': '+esc(lessons[n][1])+'</button>':'<span></span>';
+ document.getElementById('lesson-reader').innerHTML=
+ '<button class="backbtn" data-back-lessons>← All 30 lessons</button>'+
+ '<div class="lesson-hero"><span class="lesson-tag">Module '+L[0]+' · '+esc(modules[L[0]-1][0])+' · Lesson '+n+' of 30</span>'+
+ '<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Lesson '+n+': '+esc(L[1])+'</h1>'+
+ '<p class="muted" style="margin-top:8px;max-width:42rem">Take your time. Read each part, think of one project you know, then do the practice at the end. '+lessonBadge(n)+'</p>'+
+ '<div class="goal"><strong>Your goal:</strong> '+esc(L[3])+'</div></div>'+
+ '<div class="lesson-block"><h3>1 · The meaning, in simple words</h3><p>'+esc(L[4])+'</p></div>'+
+ '<div class="lesson-block"><h3>2 · A project example</h3><p>'+esc(L[5])+'</p></div>'+
+ '<div class="lesson-block"><h3>3 · Step by step</h3><ol class="steps">'+steps+'</ol></div>'+
+ '<div class="lesson-block"><h3>4 · Weak example, better example</h3><div class="vs"><div class="weak"><h4>Weak</h4><p>'+esc(L[7])+'</p></div><div class="better"><h4>Better</h4><p>'+esc(L[8])+'</p></div></div></div>'+
+ '<div class="lesson-block"><h3>5 · Common mistakes — avoid these</h3><ul class="clean">'+mistakes+'</ul></div>'+
+ '<div class="lesson-block"><h3>6 · Remember this</h3><div class="card" style="background:var(--surface2);box-shadow:none"><p><b>'+esc(L[10])+'</b></p></div></div>'+
+ '<div class="lesson-block"><h3>7 · Practice — type your answers on Telegram</h3><p class="muted">Think first, then write in your own words. Open the guidance only after you try. Send your answers before moving to the next lesson.</p>'+practice+
+ '<div class="tg-banner" style="margin-top:20px"><div><h3 style="font-size:1.15rem">Ready? Send Lesson '+n+' answers on Telegram</h3><p>Type them yourself, in your own words. Feedback will come back to you on Telegram.</p></div><a class="btn btn-teal" href="https://t.me/Obssession_bot" target="_blank" rel="noopener">Send answers ↗</a></div></div>'+
+ '<div class="lesson-block"><h3>Sources for this lesson</h3><p class="sources">'+esc(L[12])+'</p><p class="small muted" style="margin-top:6px">Lesson notes are original summaries written for you. Always read and cite the original books in your own academic work.</p></div>'+
+ '<div class="prevnext">'+prev+next+'</div>';
+ show('learn');
+ document.getElementById('lesson-catalogue').hidden=true;
+ document.getElementById('lesson-reader').hidden=false;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-lesson],[data-open-lesson],[data-open-module],[data-filter],[data-back-lessons]');
+ if(!t)return;
+ if(t.hasAttribute('data-filter')){activeModule=parseInt(t.getAttribute('data-filter'),10);renderLessonList();return}
+ if(t.hasAttribute('data-back-lessons')){showCatalogue();window.scrollTo({top:0,behavior:'smooth'});return}
+ if(t.hasAttribute('data-open-module')){activeModule=parseInt(t.getAttribute('data-open-module'),10);lessonQuery="";document.getElementById('lesson-search').value="";show('learn');showCatalogue();return}
+ var n=t.getAttribute('data-lesson')||t.getAttribute('data-open-lesson');
+ if(n)openLesson(parseInt(n,10));
+});
+document.getElementById('lesson-search').addEventListener('input',function(){lessonQuery=this.value;renderLessonList()});
+renderLessonList();
+
+
 function show(view){
+ if(view==='learn')showCatalogue();
  document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+view)});
  document.querySelectorAll('[data-view]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')===view)});
  window.scrollTo({top:0,behavior:'smooth'});
